@@ -93,7 +93,7 @@ Dialog {
         }
 
         GroupBox {
-            title: qsTr("Viewport grid")
+            title: qsTr("Viewport layout")
 
             Layout.fillWidth: true
 
@@ -101,13 +101,13 @@ Dialog {
                 width: parent.width
 
                 CheckBox {
-                    id: keepViewportsOutsideGridCheckBox
+                    id: keepCroppedViewportsCheckBox
 
-                    text: qsTr("Keep viewports outside the grid when it shrinks") + Utils.THIN_SPACE + "*"
+                    text: qsTr("Keep viewports outside the layout when it shrinks") + Utils.THIN_SPACE + "*"
 
                     ToolTip.visible: hovered
                     ToolTip.delay: 500
-                    ToolTip.text: qsTr("Hidden viewports are restored when the grid is expanded again.\nThey are kept until the application is closed.")
+                    ToolTip.text: qsTr("Hidden viewports are restored when the layout is expanded again.\nThey are kept until the application is closed.")
                 }
             }
         }
@@ -171,7 +171,7 @@ Dialog {
 
         unmuteWhenFullScreenCheckBox.checked = viewportSettings.unmuteWhenFullScreen;
 
-        keepViewportsOutsideGridCheckBox.checked = viewportLayoutSettings.keepViewportsOutsideGrid;
+        keepCroppedViewportsCheckBox.checked = viewportLayoutSettings.keepCroppedViewports;
 
         carouselRunningCheckBox.checked = presetsSettings.carouselRunning;
         carouselIntervalSpinBox.value = presetsSettings.carouselInterval;
@@ -197,7 +197,7 @@ Dialog {
 
         viewportSettings.unmuteWhenFullScreen = unmuteWhenFullScreenCheckBox.checked;
 
-        viewportLayoutSettings.keepViewportsOutsideGrid = keepViewportsOutsideGridCheckBox.checked;
+        viewportLayoutSettings.keepCroppedViewports = keepCroppedViewportsCheckBox.checked;
 
         presetsSettings.carouselRunning = carouselRunningCheckBox.checked;
         presetsSettings.carouselInterval = carouselIntervalSpinBox.value;

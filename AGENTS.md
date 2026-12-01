@@ -45,6 +45,13 @@ QT_QPA_PLATFORM=offscreen <build>/tests/test-viewport-layout
   the exception: it is normalized where it enters the application.
 - Write short, dense code. No exotic techniques without agreeing on them first.
 
+## Terminology
+
+- A layout (`Layout`, «макет» in Russian) is the arrangement of the viewports of a preset: the
+  window division plus the merges. It is never `Grid`, in public names, config keys and UI strings
+  alike; `grid` is fine for internals.
+- The window division is the size of a layout, columns by rows.
+
 ## C++
 
 - `#include` order: own header, C, std, Qt by module (Core, Gui, Qml, Quick), third-party, project.
@@ -57,7 +64,6 @@ QT_QPA_PLATFORM=offscreen <build>/tests/test-viewport-layout
   value in the constructor initializer list only.
 - Split the logic of a class into nested private classes or structs in the same file.
 - A constant that exists for readability is a local `const` variable, not a property or a member.
-- Public names use `Layout`, never `Grid`; `grid` is fine for internals.
 
 ## QML
 

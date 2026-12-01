@@ -131,7 +131,7 @@ ApplicationWindow {
         fileName: Context.config.fileName
         category: "ViewportLayout"
 
-        property bool keepViewportsOutsideGrid: true
+        property bool keepCroppedViewports: true
     }
 
     Shortcut {

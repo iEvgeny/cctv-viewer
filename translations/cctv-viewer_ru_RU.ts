@@ -162,8 +162,8 @@
     </message>
     <message>
         <location filename="../src/SettingsDialog.qml" line="96"/>
-        <source>Viewport grid</source>
-        <translation>Сетка вьюпортов</translation>
+        <source>Viewport layout</source>
+        <translation>Макет вьюпортов</translation>
     </message>
     <message>
         <location filename="../src/SettingsDialog.qml" line="116"/>
@@ -177,14 +177,14 @@
     </message>
     <message>
         <location filename="../src/SettingsDialog.qml" line="106"/>
-        <source>Keep viewports outside the grid when it shrinks</source>
-        <translation>Сохранять вьюпорты за пределами сетки при её уменьшении</translation>
+        <source>Keep viewports outside the layout when it shrinks</source>
+        <translation>Сохранять вьюпорты за пределами макета при его уменьшении</translation>
     </message>
     <message>
         <location filename="../src/SettingsDialog.qml" line="110"/>
-        <source>Hidden viewports are restored when the grid is expanded again.
+        <source>Hidden viewports are restored when the layout is expanded again.
 They are kept until the application is closed.</source>
-        <translation>Скрытые вьюпорты восстанавливаются при повторном расширении сетки.
+        <translation>Скрытые вьюпорты восстанавливаются при повторном расширении макета.
 Они хранятся до закрытия приложения.</translation>
     </message>
 </context>

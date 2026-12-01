@@ -320,7 +320,7 @@ FocusScope {
                                                 anchors.fill: parent
 
                                                 onClicked: {
-                                                    const policy = viewportLayoutSettings.keepViewportsOutsideGrid ? ViewportLayoutModel.Keep : ViewportLayoutModel.Discard;
+                                                    const policy = viewportLayoutSettings.keepCroppedViewports ? ViewportLayoutModel.Keep : ViewportLayoutModel.Discard;
                                                     currentModel.resize(str2size(size), policy);
                                                 }
                                                 onPressAndHold: divisionTextField.edit()

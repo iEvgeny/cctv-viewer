@@ -128,15 +128,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Viewport grid</source>
+        <source>Viewport layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Keep viewports outside the grid when it shrinks</source>
+        <source>Keep viewports outside the layout when it shrinks</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Hidden viewports are restored when the grid is expanded again.
+        <source>Hidden viewports are restored when the layout is expanded again.
 They are kept until the application is closed.</source>
         <translation type="unfinished"></translation>
     </message>

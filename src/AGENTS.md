@@ -1,6 +1,6 @@
 # Viewport layout
 
-The grid of video viewports. Four classes, tested by `tests/tst_viewportlayoutmodel.cpp` and
+The layout of video viewports. Four classes, tested by `tests/tst_viewportlayoutmodel.cpp` and
 `tests/tst_viewportlayout.cpp`.
 
 | Class | File | Role |
@@ -65,6 +65,8 @@ The grid of video viewports. Four classes, tested by `tests/tst_viewportlayoutmo
   signals are then the echo of its own writes, and it announces the result once.
 - `CropPolicy::Keep` hides cropped cells instead of removing them: `m_grid` can be larger than the
   size, and the cells come back when the grid grows. Model indexes address the active size only.
+- Kept cells are not saved, on purpose: the config would retain stream URLs with credentials that
+  the user believes are deleted. They live until the application exits.
 - `CropPolicy::Discard` leaves nothing beyond the new edge of a dimension that shrinks, including
   cells kept by earlier calls. It does not touch the other dimension.
 - Writing `size` always keeps; `resize()` is the only way to pass a policy.
