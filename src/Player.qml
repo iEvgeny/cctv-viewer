@@ -82,7 +82,7 @@ FocusScope {
                 var avOptions = root.avOptions;
 
                 // BUG: Без этого кода значения по умолчанию не устанавливаются. Это не должно происходить в коде плеера!
-                Object.assignDefault(avOptions, layoutsCollectionSettings.toJSValue("defaultAVFormatOptions"));
+                Object.assignDefault(avOptions, layoutCollectionSettings.toJSValue("defaultAVFormatOptions"));
 
                 return avOptions;
             }

@@ -128,6 +128,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Viewport grid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keep viewports outside the grid when it shrinks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hidden viewports are restored when the grid is expanded again.
+They are kept until the application is closed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Presets</source>
         <translation type="unfinished"></translation>
     </message>
@@ -251,9 +264,14 @@
     </message>
 </context>
 <context>
-    <name>ViewportsLayout</name>
+    <name>ViewportLayout</name>
     <message>
         <source>F</source>
+        <comment>Shortcut</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>M</source>
         <comment>Shortcut</comment>
         <translation type="unfinished"></translation>
     </message>

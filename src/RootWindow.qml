@@ -18,6 +18,9 @@ ApplicationWindow {
     visibility: Context.config.fullScreen ? Window.FullScreen : Window.Windowed
     width: rootWindowSettings.width
     height: rootWindowSettings.height
+    // The repeater drops a removed layout before the current index is clamped, so clamp it here
+    // as well. Reading the count also re-evaluates the binding when the layouts are created.
+    readonly property var currentLayout: layoutRepeater.itemAt(Math.min(stackLayout.currentIndex, layoutRepeater.count - 1))
 
     // Right-to-left User Interfaces support
     LayoutMirroring.enabled: Qt.application.layoutDirection == Qt.RightToLeft
@@ -65,9 +68,10 @@ ApplicationWindow {
     }
 
     Settings {
-        id: layoutsCollectionSettings
+        id: layoutCollectionSettings
 
         fileName: Context.config.fileName
+        // TODO: Rename to "ViewportLayoutCollection" when the config migrates to YAML.
         category: "ViewportsLayoutsCollection"
 
         property int currentIndex
@@ -84,7 +88,7 @@ ApplicationWindow {
             var obj = {};
 
             try {
-                obj = JSON.parse(layoutsCollectionSettings[String(key)]);
+                obj = JSON.parse(layoutCollectionSettings[String(key)]);
             } catch(err) {
                 Utils.log_error(qsTr("Error reading configuration!"));
             }
@@ -121,23 +125,15 @@ ApplicationWindow {
         property int carouselInterval: 15000 // ms
     }
 
-    Shortcut {
-        sequence: "M"
-        onActivated: {
-            if (Utils.currentLayout().focusIndex >= 0) {
-                var item = Utils.currentModel().get(Utils.currentLayout().focusIndex);
-                var viewport = Utils.currentLayout().get(Utils.currentLayout().focusIndex);
+    Settings {
+        id: viewportLayoutSettings
 
-                if (viewport.hasAudio) {
-                    if (item.volume > 0) {
-                        item.volume = 0;
-                    } else {
-                        item.volume = 1;
-                    }
-                }
-            }
-        }
+        fileName: Context.config.fileName
+        category: "ViewportLayout"
+
+        property bool keepViewportsOutsideGrid: true
     }
+
     Shortcut {
         sequence: "Alt+Right"
         onActivated: stackLayout.currentIndex = Math.min(stackLayout.currentIndex + 1, stackLayout.count - 1)
@@ -176,41 +172,45 @@ ApplicationWindow {
         onActivated: Qt.quit()
     }
 
-    ViewportsLayoutsCollectionModel {
-        id: layoutsCollectionModel
+    ViewportLayoutCollectionModel {
+        id: layoutCollectionModel
+
+        property bool loaded: false
 
         // Demo group
-        ViewportsLayoutModel {
-            size: Qt.size(2, 2)
-        }
-        ViewportsLayoutModel {
-            size: Qt.size(3, 3)
-        }
-        ViewportsLayoutModel {
-            size: Qt.size(1, 1)
-        }
+        ViewportLayoutModel { size: Qt.size(2, 2) }
+        ViewportLayoutModel { size: Qt.size(3, 3) }
+        ViewportLayoutModel { size: Qt.size(1, 1) }
 
-        onCountChanged: stackLayout.currentIndex = stackLayout.currentIndex.clamp(0, layoutsCollectionModel.count - 1)
+        onCountChanged: {
+            if (loaded) {
+                stackLayout.currentIndex = stackLayout.currentIndex.clamp(0, count - 1);
+            }
+        }
         Component.onCompleted: {
-            // Demo streams
-            get(0).get(0).url = "rtmp://live.a71.ru/demo/0";
-            get(0).get(1).url = "rtmp://live.a71.ru/demo/1";
-
-            try {
-                if (!layoutsCollectionSettings.models.isEmpty()) {
-                    fromJSValue(JSON.parse(layoutsCollectionSettings.models));
+            const requested = Context.config.currentIndex >= 0 ? Context.config.currentIndex : layoutCollectionSettings.currentIndex;
+            const saved = layoutCollectionSettings.models;
+            changed.connect(function () {
+                layoutCollectionSettings.models = JSON.stringify(toJSValue());
+            });
+            if (!saved.trim().length) {
+                const demo = get(0);
+                demo.get(0).url = "rtmp://live.a71.ru/demo/0";
+                demo.get(1).url = "rtmp://live.a71.ru/demo/1";
+            } else {
+                try {
+                    fromJSValue(JSON.parse(saved));
+                } catch (err) {
+                    Utils.log_error(qsTr("Error reading configuration!"));
                 }
-            } catch(err) {
-                Utils.log_error(qsTr("Error reading configuration!"));
+            }
+            if (count === 0) {
+                append().size = Qt.size(3, 3);
             }
 
-            layoutsCollectionModel.changed.connect(function () {
-                layoutsCollectionSettings.models = JSON.stringify(toJSValue());
-            });
-
-            // Force initialize "currentIndex" if option "-p" is set
-            var currentIndex = (Context.config.currentIndex >= 0) ? Context.config.currentIndex : layoutsCollectionSettings.currentIndex;
-            stackLayout.currentIndex = currentIndex.clamp(0, layoutsCollectionModel.count - 1);
+            stackLayout.currentIndex = requested.clamp(0, count - 1);
+            loaded = true;
+            layoutCollectionSettings.currentIndex = stackLayout.currentIndex;
         }
     }
 
@@ -227,7 +227,9 @@ ApplicationWindow {
             anchors.fill: parent
 
             onCurrentIndexChanged: {
-                layoutsCollectionSettings.currentIndex = currentIndex;
+                if (layoutCollectionModel.loaded) {
+                    layoutCollectionSettings.currentIndex = currentIndex;
+                }
                 if (carouselTimer.running) {
                     carouselTimer.restart();
                 }
@@ -235,9 +237,9 @@ ApplicationWindow {
 
             Repeater {
                 id: layoutRepeater
-                model: layoutsCollectionModel
+                model: layoutCollectionModel
 
-                ViewportsLayout {
+                ViewportLayout {
                     model: layoutModel
                     focus: true
                 }
@@ -254,7 +256,7 @@ ApplicationWindow {
 
                 onTriggered: {
                     // Scrolling carousel to right
-                    if (stackLayout.currentIndex < layoutsCollectionModel.count - 1) {
+                    if (stackLayout.currentIndex < layoutCollectionModel.count - 1) {
                         ++stackLayout.currentIndex
                     } else {
                         stackLayout.currentIndex = 0;
@@ -264,15 +266,20 @@ ApplicationWindow {
         }
 
         PresetIndicator {
-            visible: layoutsCollectionSettings.presetIndicator && stackLayout.count > 1
+            visible: layoutCollectionSettings.presetIndicator && stackLayout.count > 1
             count: stackLayout.count
             currentIndex: stackLayout.currentIndex
-            carouselState: presetsSettings.carouselRunning ? (carouselTimer.paused ? PresetIndicator.Paused : PresetIndicator.Running) : PresetIndicator.Disabled
+            carouselState: {
+                if (!presetsSettings.carouselRunning) {
+                    return PresetIndicator.Disabled;
+                }
+                return carouselTimer.paused ? PresetIndicator.Paused : PresetIndicator.Running;
+            }
             anchors.bottom: parent.bottom
             anchors.horizontalCenter: parent.horizontalCenter
 
             onCurrentIndexChanged: stackLayout.currentIndex = currentIndex
-            onCarouselControlClicked: carouselTimer.paused = (carouselState === PresetIndicator.Running ? true : false)
+            onCarouselControlClicked: carouselTimer.paused = (carouselState === PresetIndicator.Running)
         }
     }
 

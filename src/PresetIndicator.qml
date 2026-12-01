@@ -19,7 +19,12 @@ PageIndicator {
         implicitWidth: 12
         implicitHeight: 12
 
-        opacity: hovered || root.currentIndex === index ? 0.95 : pressed ? 0.7 : 0.45
+        opacity: {
+            if (hovered || root.currentIndex === index) {
+                return 0.95;
+            }
+            return pressed ? 0.7 : 0.45;
+        }
 
         Item {
             scale: parent.hovered ? 1.5 : 1.0

@@ -158,13 +158,20 @@ set(PROJ_FILES
     src/config.cpp src/config.h
     src/context.cpp src/context.h
     src/eventfilter.h src/eventfilter.cpp
-    src/viewportslayoutmodel.cpp src/viewportslayoutmodel.h
-    src/viewportslayoutscollectionmodel.cpp src/viewportslayoutscollectionmodel.h
+    src/viewportlayout.cpp src/viewportlayout.h
+    src/viewportlayoutmodel.cpp src/viewportlayoutmodel.h
+    src/viewportlayoutcollectionmodel.cpp src/viewportlayoutcollectionmodel.h
     ${RESOURCES}
     ${TS_FILES}
     )
 
 set(QML_IMPORT_PATH "${CMAKE_SOURCE_DIR}/src/imports" CACHE STRING "Additional import path used to resolve QML modules in Qt Creator's code model")
+
+option(CCTV_VIEWER_BUILD_TESTS "Build tests" OFF)
+if(CCTV_VIEWER_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
 
 add_subdirectory(src/qmlav)
 

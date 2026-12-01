@@ -5,6 +5,7 @@ import QtQuick.Controls 2.12
 import QtQuick.Dialogs 1.3
 import Qt.labs.settings 1.0
 import CCTV_Viewer.Core 1.0
+import CCTV_Viewer.Models 1.0
 import CCTV_Viewer.Themes 1.0
 import CCTV_Viewer.Utils 1.0
 
@@ -17,12 +18,20 @@ FocusScope {
         Expanded
     }
 
-    implicitWidth: Context.config.fullScreen && state !== SideBar.Expanded ? 0 :
-                   state === SideBar.Expanded ? container.implicitWidth : compactWidth
+    implicitWidth: {
+        if (state === SideBar.Expanded) {
+            return container.implicitWidth;
+        }
+        return Context.config.fullScreen ? 0 : compactWidth;
+    }
     implicitHeight: flickable.contentHeight
 
     property int state: SideBar.Compact
-    property int currentViewportIndex: Utils.currentLayout().focusIndex
+    readonly property var currentLayout: rootWindow.currentLayout
+    readonly property var currentModel: currentLayout.model
+    readonly property int currentViewportIndex: currentLayout.currentIndex
+    readonly property var currentViewport: currentLayout.currentItem
+    readonly property var currentViewportItem: currentViewportIndex >= 0 ? currentModel.get(currentViewportIndex) : null
 
     // Constants
     readonly property real compactWidth: 48
@@ -33,7 +42,7 @@ FocusScope {
             rootSideBar.forceActiveFocus();
         }
     }
-    Keys.onPressed: {
+    Keys.onPressed: (event) => {
         if (event.key === Qt.Key_Escape && state === SideBar.Popup) {
             state = SideBar.Compact;
         }
@@ -62,7 +71,7 @@ FocusScope {
     Item {
         id: container
 
-        opacity: Context.config.fullScreen && rootSideBar.state === SideBar.Compact ? 0 : 1
+        opacity: (Context.config.fullScreen && rootSideBar.state === SideBar.Compact) ? 0 : 1
         implicitWidth: rootSideBar.state === SideBar.Compact ? compactWidth : expandedWidth
         implicitHeight: rootSideBar.height
         anchors.right: parent.right
@@ -226,7 +235,7 @@ FocusScope {
                                 palette.windowText: "white"
 
                                 // Disable controls when one of the viewports is in full-screen mode.
-                                enabled: !(Utils.currentLayout().fullScreenIndex >= 0)
+                                enabled: currentLayout.fullScreenIndex < 0
 
                                 Layout.fillWidth: true
 
@@ -295,11 +304,11 @@ FocusScope {
 
                                             Layout.fillWidth: true
 
-                                            Keys.onEscapePressed: {
+                                            Keys.onEscapePressed: (event) => {
                                                 event.accepted = divisionTextField.visible;
                                                 divisionTextField.cancel();
                                             }
-                                            Keys.onPressed: {
+                                            Keys.onPressed: (event) => {
                                                 if (event.key === Qt.Key_F2) {
                                                     divisionTextField.edit();
                                                 }
@@ -307,12 +316,13 @@ FocusScope {
 
                                             Button {
                                                 text: size
-                                                highlighted: {
-                                                    Utils.currentModel().size === str2size(size);
-                                                }
+                                                highlighted: currentModel.size === str2size(size)
                                                 anchors.fill: parent
 
-                                                onClicked: Utils.currentModel().size = str2size(size)
+                                                onClicked: {
+                                                    const policy = viewportLayoutSettings.keepViewportsOutsideGrid ? ViewportLayoutModel.Keep : ViewportLayoutModel.Discard;
+                                                    currentModel.resize(str2size(size), policy);
+                                                }
                                                 onPressAndHold: divisionTextField.edit()
 
                                                 ToolTip.delay: Compact.toolTipDelay
@@ -377,25 +387,19 @@ FocusScope {
 
                                     Button {
                                         text: "16:9"
-                                        highlighted: Utils.currentModel().aspectRatio === Qt.size(16, 9)
+                                        highlighted: currentModel.aspectRatio === Qt.size(16, 9)
 
                                         Layout.fillWidth: true
 
-                                        onClicked: {
-                                            Utils.currentModel().aspectRatio = Qt.size(16, 9);
-                                            setRootWindowRatio(Utils.currentModel().aspectRatio);
-                                        }
+                                        onClicked: setRootWindowRatio(Qt.size(16, 9))
                                     }
                                     Button {
                                         text: "4:3"
-                                        highlighted: Utils.currentModel().aspectRatio === Qt.size(4, 3)
+                                        highlighted: currentModel.aspectRatio === Qt.size(4, 3)
 
                                         Layout.fillWidth: true
 
-                                        onClicked: {
-                                            Utils.currentModel().aspectRatio = Qt.size(4, 3);
-                                            setRootWindowRatio(Utils.currentModel().aspectRatio);
-                                        }
+                                        onClicked: setRootWindowRatio(Qt.size(4, 3))
                                     }
                                     Button {
                                         text: qsTr("Full Screen")
@@ -420,11 +424,17 @@ FocusScope {
 
                                     Button {
                                         text: qsTr("Merging cells")
-                                        enabled: Utils.currentLayout().mergeCells(true)
+                                        enabled: currentLayout.mergeAvailable
 
                                         Layout.fillWidth: true
 
-                                        onClicked: Utils.currentLayout().mergeCells()
+                                        onClicked: {
+                                            // toggleMerge() leaves the focus of the layout on the resulting viewport.
+                                            // Hand the active focus back so it stays visibly current.
+                                            if (currentLayout.toggleMerge()) {
+                                                currentLayout.forceActiveFocus();
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -457,29 +467,24 @@ FocusScope {
                                 anchors.fill: parent
 
                                 TextField {
-                                    text: enabled ? Utils.currentModel().get(currentViewportIndex).url : ""
+                                    text: currentViewportItem ? currentViewportItem.url : ""
                                     placeholderText: qsTr("Url")
                                     selectByMouse: true
 
                                     Layout.fillWidth: true
 
-                                    onEditingFinished: Utils.currentModel().get(currentViewportIndex).url = text
+                                    onEditingFinished: if (currentViewportItem) currentViewportItem.url = text
                                 }
 
                                 Button {
                                     text: qsTr("Mute")
-                                    enabled: currentViewportIndex >= 0 ? Utils.currentLayout().get(currentViewportIndex).hasAudio : false
-                                    highlighted: !(currentViewportIndex >= 0 && Utils.currentModel().get(currentViewportIndex).volume > 0 || viewportSettings.unmuteWhenFullScreen && Utils.currentLayout().fullScreenIndex >= 0)
+                                    enabled: currentViewport ? currentViewport.hasAudio : false
+                                    highlighted: !currentViewportItem || !(currentViewportItem.volume > 0 ||
+                                        (viewportSettings.unmuteWhenFullScreen && currentViewport && currentViewport.fullScreen))
 
                                     Layout.fillWidth: true
 
-                                    onClicked: {
-                                        if (Utils.currentModel().get(currentViewportIndex).volume > 0) {
-                                            Utils.currentModel().get(currentViewportIndex).volume = 0;
-                                        } else {
-                                            Utils.currentModel().get(currentViewportIndex).volume = 1;
-                                        }
-                                    }
+                                    onClicked: currentLayout.toggleMute()
                                 }
 
 
@@ -493,32 +498,28 @@ FocusScope {
                                     }
 
                                     TextField {
-                                        text: enabled ? getOptionsString(Utils.currentModel().get(currentViewportIndex).avFormatOptions) : ""
+                                        text: currentViewportItem ? getOptionsString(currentViewportItem.avFormatOptions) : ""
                                         selectByMouse: true
 
                                         Layout.fillWidth: true
 
                                         onEditingFinished: {
-                                            var options = Utils.parseOptions(text);
-                                            var defaultAVFormatOptions = layoutsCollectionSettings.toJSValue("defaultAVFormatOptions");
-
-                                            if (Object.keys(options).length == Object.keys(defaultAVFormatOptions).length) {
-                                                for (var key in options) {
-                                                    if (defaultAVFormatOptions[key] === undefined || String(defaultAVFormatOptions[key]) !== String(options[key])) {
-                                                        Utils.currentModel().get(currentViewportIndex).avFormatOptions = options;
-                                                        return;
-                                                    }
-                                                }
-
-                                                Utils.currentModel().get(currentViewportIndex).avFormatOptions = {};
-                                            } else {
-                                                Utils.currentModel().get(currentViewportIndex).avFormatOptions = options;
+                                            if (!currentViewportItem) {
+                                                return;
                                             }
+                                            const options = Utils.parseOptions(text);
+                                            const defaults = layoutCollectionSettings.toJSValue("defaultAVFormatOptions");
+                                            const keys = Object.keys(options);
+                                            const usesDefaults = keys.length === Object.keys(defaults).length && keys.every(function (key) {
+                                                return defaults[key] !== undefined && String(defaults[key]) === String(options[key]);
+                                            });
+                                            currentViewportItem.avFormatOptions = usesDefaults ? {} : options;
                                         }
 
                                         function getOptionsString(options) {
-                                            Object.assignDefault(options, layoutsCollectionSettings.toJSValue("defaultAVFormatOptions"));
-                                            return Utils.stringifyOptions(options);
+                                            const effective = Object.assign({}, options);
+                                            Object.assignDefault(effective, layoutCollectionSettings.toJSValue("defaultAVFormatOptions"));
+                                            return Utils.stringifyOptions(effective);
                                         }
 
                                     }
@@ -541,18 +542,22 @@ FocusScope {
                                 anchors.fill: parent
 
                                 Repeater {
-                                    model: layoutsCollectionModel.count
+                                    model: layoutCollectionModel.count
                                     delegate: Button {
                                         text: deleteMode ? "➖" : index + 1
                                         highlighted: stackLayout.currentIndex === index
 
                                         property bool deleteMode: false
 
-                                        Keys.onEscapePressed: {
+                                        Keys.onEscapePressed: (event) => {
                                             event.accepted = deleteMode;
                                             deleteMode = false;
                                         }
-                                        Keys.onDeletePressed: deleteMode = true
+                                        Keys.onDeletePressed: {
+                                            if (layoutCollectionModel.count > 1) {
+                                                deleteMode = true;
+                                            }
+                                        }
 
                                         Layout.fillWidth: true
 
@@ -565,7 +570,7 @@ FocusScope {
                                             }
                                         }
                                         onPressAndHold: {
-                                            if (layoutsCollectionModel.count > 1) {
+                                            if (layoutCollectionModel.count > 1) {
                                                 deleteMode = !deleteMode;
                                             }
                                         }
@@ -584,7 +589,7 @@ FocusScope {
 
                                     Layout.fillWidth: true
 
-                                    onClicked: layoutsCollectionModel.append().size = Qt.size(3, 3)
+                                    onClicked: layoutCollectionModel.append().size = Qt.size(3, 3)
                                 }
                             }
                         }
@@ -600,7 +605,7 @@ FocusScope {
 
                             property int index: -1
 
-                            onYes: layoutsCollectionModel.remove(index)
+                            onYes: layoutCollectionModel.remove(index)
                         }
                     }
                     SideBarItem {
@@ -636,11 +641,12 @@ FocusScope {
     }
 
     function setRootWindowRatio(ratio) {
-        var horzRatio = Utils.currentModel().size.width * ratio.width;
-        var vertRatio = Utils.currentModel().size.height * ratio.height;
-        var pixels = Math.round((rootWindow.width - rootSideBar.width) / horzRatio);
+        currentModel.aspectRatio = ratio;
+        const horzRatio = currentModel.size.width * ratio.width;
+        const vertRatio = currentModel.size.height * ratio.height;
+        const pixels = Math.round((rootWindow.width - rootSideBar.width) / horzRatio);
 
-        if (!Context.config.fullScreen) {
+        if (!Context.config.fullScreen && pixels > 0 && vertRatio > 0) {
             rootWindow.width = horzRatio * pixels + rootSideBar.width;
             rootWindow.height = vertRatio * pixels;
         }

@@ -5,7 +5,7 @@
         <file>src/RootWindow.qml</file>
         <file>src/SettingsDialog.qml</file>
         <file>src/Player.qml</file>
-        <file>src/ViewportsLayout.qml</file>
+        <file>src/ViewportLayout.qml</file>
         <file>src/SideBar.qml</file>
         <file>src/SideBarItem.qml</file>
         <file>images/cctv-viewer.svg</file>

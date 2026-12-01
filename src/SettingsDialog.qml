@@ -93,6 +93,26 @@ Dialog {
         }
 
         GroupBox {
+            title: qsTr("Viewport grid")
+
+            Layout.fillWidth: true
+
+            ColumnLayout {
+                width: parent.width
+
+                CheckBox {
+                    id: keepViewportsOutsideGridCheckBox
+
+                    text: qsTr("Keep viewports outside the grid when it shrinks") + Utils.THIN_SPACE + "*"
+
+                    ToolTip.visible: hovered
+                    ToolTip.delay: 500
+                    ToolTip.text: qsTr("Hidden viewports are restored when the grid is expanded again.\nThey are kept until the application is closed.")
+                }
+            }
+        }
+
+        GroupBox {
             title: qsTr("Presets")
 
             Layout.fillWidth: true
@@ -145,17 +165,19 @@ Dialog {
         
         sidebarAutoCollapseCheckBox.checked = rootWindowSettings.sidebarAutoCollapse;
         
-        presetIndicatorCheckBox.checked = layoutsCollectionSettings.presetIndicator;
+        presetIndicatorCheckBox.checked = layoutCollectionSettings.presetIndicator;
 
         hideCursorWhenFullScreenCheckBox.checked = viewSettings.hideCursorWhenFullScreen;
 
         unmuteWhenFullScreenCheckBox.checked = viewportSettings.unmuteWhenFullScreen;
 
+        keepViewportsOutsideGridCheckBox.checked = viewportLayoutSettings.keepViewportsOutsideGrid;
+
         carouselRunningCheckBox.checked = presetsSettings.carouselRunning;
         carouselIntervalSpinBox.value = presetsSettings.carouselInterval;
 
         defaultAVFormatOptions.text = "";
-        var options = layoutsCollectionSettings.toJSValue("defaultAVFormatOptions");
+        var options = layoutCollectionSettings.toJSValue("defaultAVFormatOptions");
         for (var key in options) {
             if (typeof options[key] === "string" || typeof options[key] === "number") {
                 defaultAVFormatOptions.text += "-%1 %2 ".arg(key).arg(options[key]);
@@ -169,15 +191,17 @@ Dialog {
         
         rootWindowSettings.sidebarAutoCollapse = sidebarAutoCollapseCheckBox.checked;
         
-        layoutsCollectionSettings.presetIndicator = presetIndicatorCheckBox.checked;
+        layoutCollectionSettings.presetIndicator = presetIndicatorCheckBox.checked;
 
         viewSettings.hideCursorWhenFullScreen = hideCursorWhenFullScreenCheckBox.checked;
 
         viewportSettings.unmuteWhenFullScreen = unmuteWhenFullScreenCheckBox.checked;
 
+        viewportLayoutSettings.keepViewportsOutsideGrid = keepViewportsOutsideGridCheckBox.checked;
+
         presetsSettings.carouselRunning = carouselRunningCheckBox.checked;
         presetsSettings.carouselInterval = carouselIntervalSpinBox.value;
 
-        layoutsCollectionSettings.defaultAVFormatOptions = JSON.stringify(Utils.parseOptions(defaultAVFormatOptions.text));
+        layoutCollectionSettings.defaultAVFormatOptions = JSON.stringify(Utils.parseOptions(defaultAVFormatOptions.text));
     }
 }

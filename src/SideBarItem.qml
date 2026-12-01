@@ -115,7 +115,7 @@ T.Page {
             }
         }
 
-        onHoveredChanged: hovered && root.state !== SideBarItem.Expanded ? delayOpenningTimer.start() : delayOpenningTimer.stop()
+        onHoveredChanged: (hovered && root.state !== SideBarItem.Expanded) ? delayOpenningTimer.start() : delayOpenningTimer.stop()
         Timer {
             id: delayOpenningTimer
 
@@ -188,7 +188,7 @@ T.Page {
             Item {
                 implicitWidth: iconCollapse.width
                 implicitHeight: iconCollapse.height
-                opacity: root.state !== SideBarItem.Compact && root.contentHeight > 0 ? 1 : 0
+                opacity: (root.state !== SideBarItem.Compact && root.contentHeight > 0) ? 1 : 0
 
                 Image {
                     id: iconCollapse
@@ -203,7 +203,12 @@ T.Page {
                     anchors.fill: iconCollapse
 
                     transform: Rotation {
-                        angle: root.state !== SideBarItem.Collapsed ? 0 : header.mirrored ? -90 : 90
+                        angle: {
+                            if (root.state !== SideBarItem.Collapsed) {
+                                return 0;
+                            }
+                            return header.mirrored ? -90 : 90;
+                        }
                         origin.x: iconCollapse.width / 2
                         origin.y: iconCollapse.height / 2
                     }

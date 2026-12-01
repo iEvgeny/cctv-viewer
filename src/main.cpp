@@ -1,15 +1,16 @@
+#include <QTranslator>
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
-#include <QTranslator>
 
 #include "qmlavplayer.h"
-#include "context.h"
-#include "eventfilter.h"
+
 #include "clipboard.h"
+#include "eventfilter.h"
 #include "singleapplication.h"
 #include "context.h"
-#include "viewportslayoutscollectionmodel.h"
+#include "viewportlayoutcollectionmodel.h"
+#include "viewportlayout.h"
 
 void registerQmlTypes()
 {
@@ -30,9 +31,10 @@ void registerQmlTypes()
     });
 
     qmlRegisterType<QmlAVPlayer>("CCTV_Viewer.Multimedia", 1, 0, "QmlAVPlayer");
-    qmlRegisterType<ViewportsLayoutItem>("CCTV_Viewer.Models", 1, 0, "ViewportsLayoutItem");
-    qmlRegisterType<ViewportsLayoutModel>("CCTV_Viewer.Models", 1, 0, "ViewportsLayoutModel");
-    qmlRegisterType<ViewportsLayoutsCollectionModel>("CCTV_Viewer.Models", 1, 0, "ViewportsLayoutsCollectionModel");
+    qmlRegisterType<ViewportLayout>("CCTV_Viewer.Templates", 1, 0, "ViewportLayout");
+    qmlRegisterType<ViewportLayoutItem>("CCTV_Viewer.Models", 1, 0, "ViewportLayoutItem");
+    qmlRegisterType<ViewportLayoutModel>("CCTV_Viewer.Models", 1, 0, "ViewportLayoutModel");
+    qmlRegisterType<ViewportLayoutCollectionModel>("CCTV_Viewer.Models", 1, 0, "ViewportLayoutCollectionModel");
 
     qmlRegisterType<EventFilter>("CCTV_Viewer.Utils", 1, 0, "EventFilter");
 }

@@ -1,12 +1,4 @@
 // Helpers
-function currentModel() {
-    return layoutsCollectionModel.get(stackLayout.currentIndex);
-}
-
-function currentLayout() {
-    return layoutRepeater.itemAt(stackLayout.currentIndex);
-}
-
 function parseOptions(str) {
     var obj = {};
     var regexp = /-([a-z0-9_:]+)\s([a-z0-9_.,:]+)/g;
@@ -34,21 +26,8 @@ function stringifyOptions(obj) {
     return str.trim();
 }
 
-function ifLeftToRight(leftToRight, rightToLeft) {
-    if (rightToLeft === undefined) {
-        leftToRight = false;
-    }
-
-    return (Qt.application.layoutDirection == Qt.LeftToRight) ? leftToRight : rightToLeft;
-}
-
-function ifRightToLeft(rightToLeft, leftToRight) {
-    if (leftToRight === undefined) {
-        leftToRight = false;
-    }
-
-    return (Qt.application.layoutDirection == Qt.RightToLeft) ? rightToLeft : leftToRight;
-}
+// Typography
+var THIN_SPACE = "\u2009";
 
 // Objects
 // NOTE: Shallow, not recursive "cloning"!
@@ -108,7 +87,7 @@ Number.prototype.clamp = function(min, max) {
 }
 
 Number.prototype.inRange = function(min, max) {
-    return (this >= min && val <= this) ? true : false;
+    return this >= min && this <= max;
 }
 
 // Other
