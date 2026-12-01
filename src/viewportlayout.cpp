@@ -497,12 +497,8 @@ QModelIndex ViewportLayout::cellAtPosition(QPointF position) const
     if (!m_model || m_layoutPending) {
         return {};
     }
-    const QPoint cell = m_geometry.cellAt(position);
-    if (cell.x() < 0 || cell.y() < 0) {
-        return {};
-    }
     if (m_fullScreen.index.isValid()) {
-        return m_fullScreen.index;
+        return boundingRect().contains(position) ? QModelIndex(m_fullScreen.index) : QModelIndex{};
     }
     if (m_fullScreen.animation.state() == QAbstractAnimation::Running) {
         const auto *item = findDelegate(m_fullScreen.transition);
@@ -510,6 +506,7 @@ QModelIndex ViewportLayout::cellAtPosition(QPointF position) const
             return m_fullScreen.transition;
         }
     }
+    const QPoint cell = m_geometry.cellAt(position);
     return m_model->index(cell.y(), cell.x());
 }
 
@@ -531,11 +528,12 @@ QQuickItem *ViewportLayout::findDelegate(const QModelIndex &anchor) const
 
 QModelIndex ViewportLayout::fullScreenAnchor(const QModelIndex &index) const
 {
-    if (!isVisible() || !m_model || m_model->columnCount() < 2 || m_model->rowCount() < 2) {
+    if (!isVisible() || !m_model) {
         return {};
     }
     const auto anchor = anchorIndex(index);
-    return findDelegate(anchor) ? anchor : QModelIndex{};
+    const bool alone = m_viewports.rect(anchor).size() == m_model->size();
+    return !alone && findDelegate(anchor) ? anchor : QModelIndex{};
 }
 
 bool ViewportLayout::enterFullScreen(const QModelIndex &index)
@@ -1032,7 +1030,7 @@ void ViewportLayout::layoutDelegates()
             continue;
         }
         const bool expanded = m_fullScreen.index.isValid() && tile.index == m_fullScreen.index;
-        const QRectF geometry = m_geometry.rect(expanded ? QRect(QPoint(), modelSize) : m_viewports.rect(tile.index));
+        const QRectF geometry = expanded ? boundingRect() : m_geometry.rect(m_viewports.rect(tile.index));
         if (!m_fullScreen.animate(tile, geometry)) {
             setDelegateGeometry(tile.item, geometry);
             tile.item->setZ(expanded ? 1 : 0);

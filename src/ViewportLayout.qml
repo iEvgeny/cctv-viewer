@@ -133,7 +133,7 @@ T.ViewportLayout {
                 }
                 if (!viewport.zoomEnabled) {
                     // viewport.fullScreen only mirrors the layout. The request goes to the attached
-                    // property; the layout refuses it in a grid with a single row or column.
+                    // property; the layout refuses it for a viewport that is alone in the layout.
                     viewport.T.ViewportLayout.fullScreen = true;
                     if (!viewport.fullScreen) {
                         return;

@@ -165,10 +165,12 @@ private slots:
     void mergePreservesAnchorAndRestoresCoveredViewport();
     void releasesDelegatesWhenModelIsDestroyed();
     void releasesDelegatesWhenDelegateIsDestroyed();
-    void fullScreenUsesExistingDelegateAndFittedBounds();
+    void fullScreenExpandsExistingDelegateOverWholeLayout();
     void fullScreenReversesFromCurrentGeometry();
-    void fullScreenRejectsOneDimensionalLayout_data();
-    void fullScreenRejectsOneDimensionalLayout();
+    void fullScreenExpandsInOneDimensionalLayout_data();
+    void fullScreenExpandsInOneDimensionalLayout();
+    void fullScreenRejectsLoneViewport_data();
+    void fullScreenRejectsLoneViewport();
     void fullScreenExitsWhenTileIsUnavailable();
     void fullScreenKeepsFocusedTileTabStop();
     void toggleFullScreenAndClearSelectionActOnCurrentViewport();
@@ -513,7 +515,7 @@ void TestViewportLayout::releasesDelegatesWhenDelegateIsDestroyed()
     QVERIFY(!tile);
 }
 
-void TestViewportLayout::fullScreenUsesExistingDelegateAndFittedBounds()
+void TestViewportLayout::fullScreenExpandsExistingDelegateOverWholeLayout()
 {
     Scene scene;
     QVERIFY2(scene.layout, qPrintable(scene.error));
@@ -528,11 +530,13 @@ void TestViewportLayout::fullScreenUsesExistingDelegateAndFittedBounds()
     const int peerIndex = 0;
     const QPointer<QQuickItem> tile = layout.itemAt(anchor);
     const QPointer<QQuickItem> peer = layout.itemAt(peerIndex);
-    const auto *last = layout.itemAt(model.flatIndex(model.index(2, 3)));
-    QVERIFY(tile && peer && last);
+    QVERIFY(tile && peer);
     const QRectF tileBounds(tile->position(), tile->size());
     const QRectF peerBounds(peer->position(), peer->size());
-    const QRectF fitted = peerBounds.united(QRectF(last->position(), last->size()));
+    // The cells leave bars above and below: the expanded viewport takes them as well.
+    const QRectF whole(0, 0, layout.width(), layout.height());
+    QVERIFY(peerBounds.top() > 0);
+    QCOMPARE(layout.indexAt(0, 0), -1);
     QSignalSpy changes(&layout, &ViewportLayout::fullScreenIndexChanged);
     QSignalSpy peerVisibility(peer, &QQuickItem::visibleChanged);
 
@@ -545,22 +549,24 @@ void TestViewportLayout::fullScreenUsesExistingDelegateAndFittedBounds()
     QCOMPARE(layout.itemAt(anchor), tile.data());
     QCOMPARE(layout.itemAt(peerIndex), peer.data());
     QCOMPARE(QRectF(tile->position(), tile->size()), tileBounds);
-    QTRY_COMPARE(QRectF(tile->position(), tile->size()), fitted);
+    QTRY_COMPARE(QRectF(tile->position(), tile->size()), whole);
     QCOMPARE(QRectF(peer->position(), peer->size()), peerBounds);
     QVERIFY(tile->z() > peer->z());
     QVERIFY(tile->property("expanded").toBool());
     QCOMPARE(indexAtPoint(layout, center(peer)), anchor);
-    QCOMPARE(layout.indexAt(0, 0), -1);
+    QCOMPARE(layout.indexAt(0, 0), anchor);
 
     layout.setFullScreenIndex(-1);
     scene.polish();
     QCOMPARE(layout.fullScreenIndex(), -1);
     QCOMPARE(layout.fullScreenItem(), nullptr);
     QCOMPARE(layout.itemAt(anchor), tile.data());
-    QCOMPARE(QRectF(tile->position(), tile->size()), fitted);
+    QCOMPARE(QRectF(tile->position(), tile->size()), whole);
     QVERIFY(tile->z() > peer->z());
     QCOMPARE(indexAtPoint(layout, center(peer)), anchor);
+    QCOMPARE(layout.indexAt(0, 0), anchor);
     QTRY_COMPARE(QRectF(tile->position(), tile->size()), tileBounds);
+    QCOMPARE(layout.indexAt(0, 0), -1);
     QCOMPARE(tile->z(), peer->z());
     QVERIFY(!tile->property("expanded").toBool());
     QCOMPARE(indexAtPoint(layout, center(peer)), peerIndex);
@@ -594,15 +600,41 @@ void TestViewportLayout::fullScreenReversesFromCurrentGeometry()
     QCOMPARE(tile->z(), 0.0);
 }
 
-void TestViewportLayout::fullScreenRejectsOneDimensionalLayout_data()
+void TestViewportLayout::fullScreenExpandsInOneDimensionalLayout_data()
 {
     QTest::addColumn<QSize>("size");
-    QTest::newRow("single-row") << QSize(4, 1);
-    QTest::newRow("single-column") << QSize(1, 4);
-    QTest::newRow("single-tile") << QSize(1, 1);
+    QTest::newRow("single-row") << QSize(2, 1);
+    QTest::newRow("single-column") << QSize(1, 2);
 }
 
-void TestViewportLayout::fullScreenRejectsOneDimensionalLayout()
+void TestViewportLayout::fullScreenExpandsInOneDimensionalLayout()
+{
+    QFETCH(QSize, size);
+    Scene scene;
+    QVERIFY2(scene.layout, qPrintable(scene.error));
+    auto &layout = *scene.layout;
+    QVERIFY(layout.model()->resize(size));
+    scene.polish();
+    const auto *tile = layout.itemAt(1);
+    QVERIFY(tile);
+    const QRectF whole(0, 0, layout.width(), layout.height());
+    QVERIFY(tile->width() * tile->height() < whole.width() * whole.height() / 2);
+
+    layout.setCurrentIndex(1);
+    QVERIFY(layout.toggleFullScreen());
+    QCOMPARE(layout.fullScreenIndex(), 1);
+    scene.polish();
+    QTRY_COMPARE(QRectF(tile->position(), tile->size()), whole);
+}
+
+void TestViewportLayout::fullScreenRejectsLoneViewport_data()
+{
+    QTest::addColumn<QSize>("size");
+    QTest::newRow("single-cell") << QSize(1, 1);
+    QTest::newRow("merged-layout") << QSize(2, 2);
+}
+
+void TestViewportLayout::fullScreenRejectsLoneViewport()
 {
     QFETCH(QSize, size);
     Scene scene;
@@ -610,6 +642,7 @@ void TestViewportLayout::fullScreenRejectsOneDimensionalLayout()
     auto &layout = *scene.layout;
     auto &model = *layout.model();
     QVERIFY(model.resize(size));
+    QVERIFY(size == QSize(1, 1) || model.merge(QRect(QPoint(), size)));
     scene.polish();
     QVERIFY(layout.itemAt(0));
     QSignalSpy changes(&layout, &ViewportLayout::fullScreenIndexChanged);
@@ -681,6 +714,9 @@ void TestViewportLayout::fullScreenExitsWhenTileIsUnavailable()
     layout.setFullScreenIndex(survivor);
     QCOMPARE(layout.fullScreenIndex(), survivor);
     QVERIFY(model.resize({2, 1}));
+    scene.polish();
+    QCOMPARE(layout.fullScreenIndex(), survivor);
+    QVERIFY(model.resize({1, 1}));
     scene.polish();
     QCOMPARE(layout.fullScreenIndex(), -1);
     QCOMPARE(layout.itemAt(survivor), tile);

@@ -110,9 +110,10 @@ The layout of video viewports. Four classes, tested by `tests/tst_viewportlayout
   and in the attached objects.
 - `clearSelection()` leaves no current viewport: it clears the selection and the focus, and exits
   full screen. Writing `-1` to `currentIndex` is the same.
-- Full screen expands the existing delegate over the rectangle of the layout, not the window. A
-  layout with a single row or column refuses: there is nothing to expand over. A write to the
-  attached `fullScreen` is a request, which the layout can refuse.
+- Full screen expands the existing delegate over the whole rectangle of the layout item, the bars
+  around the cells included; the picture fits itself inside. A viewport that is alone in the layout
+  refuses: there is nothing to expand over. A write to the attached `fullScreen` is a request,
+  which the layout can refuse.
 - `toggleMerge()` unmerges a merged viewport selected on its own and merges any other selection.
   It leaves the focus of the layout on the result; the active focus is up to the caller.
 - A layout of a single viewport has it current without a click.
