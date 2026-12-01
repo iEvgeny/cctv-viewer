@@ -66,7 +66,7 @@ bool canToggleMerge(const ViewportLayoutModel *model, const QRect &cells)
 
 void setEdges(std::vector<double> &edges, int cells, double origin, double offset, double length, double dpr)
 {
-    // Round exact half-pixels toward positive infinity, including negative origins.
+    // Round exact half-pixels toward positive infinity, including negative origins
     const int first = static_cast<int>(std::floor((origin + offset) * dpr + 0.5));
     const int last = static_cast<int>(std::floor((origin + offset + length) * dpr + 0.5));
     const int pixels = last - first;
@@ -140,7 +140,7 @@ public:
 
     void notifyAttachedState()
     {
-        // A handler can attach another object to the delegate.
+        // A handler can attach another object to the delegate
         for (std::size_t i = 0; i < m_attached.size(); ++i) {
             if (m_attached[i]) {
                 m_attached[i]->notifyState();
@@ -149,7 +149,7 @@ public:
     }
 
 private:
-    // Every write re-evaluates the bindings that read the context property, changed or not.
+    // Every write re-evaluates the bindings that read the context property, changed or not
     void setContextProperty(const QString &name, const QVariant &value)
     {
         if (m_context->contextProperty(name) != value) {
@@ -174,7 +174,7 @@ private:
             m_item->disconnect(this);
         }
         m_item = item;
-        // Connected ahead of the context: it watches the object too, and would null `model` first.
+        // Connected ahead of the context: it watches the object too, and would null `model` first
         if (item != m_emptyItem) {
             connect(item, &QObject::destroyed, this, [this] {
                 setItem(nullptr);
@@ -336,7 +336,7 @@ bool ViewportLayout::FullScreen::animate(const Tile &tile, const QRectF &geometr
         cancelTransition();
         return false;
     }
-    // Keep the tile in front of its neighbours until a collapse has finished.
+    // Keep the tile in front of its neighbours until a collapse has finished
     tile.item->setZ(1);
     animation.setStartValue(start);
     animation.setEndValue(geometry);
@@ -384,7 +384,7 @@ ViewportLayout::ViewportLayout(QQuickItem *parent) : QQuickItem(parent)
 ViewportLayout::~ViewportLayout()
 {
     m_fullScreen.cancelTransition();
-    // QQuickItem can change the window's focus while detaching in its destructor.
+    // QQuickItem can change the window's focus while detaching in its destructor
     disconnect(m_focusConnection);
 }
 
@@ -618,7 +618,7 @@ QModelIndex ViewportLayout::focusedCell() const
     if (findDelegate(anchorIndex(m_selection.start)) == focused) {
         return m_selection.start;
     }
-    // Focus may have moved to another delegate without a layout navigation event.
+    // Focus may have moved to another delegate without a layout navigation event
     const auto tile = std::find_if(m_tiles.cbegin(), m_tiles.cend(), [focused](const Tile &tile) {
         return tile.item == focused;
     });
@@ -942,7 +942,7 @@ void ViewportLayout::syncDelegates()
         }
     }
 
-    // Visibility handlers of retired items can query or update the surviving delegates.
+    // Visibility handlers of retired items can query or update the surviving delegates
     m_tiles.swap(next);
     m_tileColumns = columns;
     for (const auto &tile : next) {
@@ -955,7 +955,7 @@ void ViewportLayout::syncDelegates()
 
     for (int row = 0; row < modelSize.height(); ++row) {
         for (int column = 0; column < columns; ++column) {
-            // Completing a QML delegate may change the model or delegate component.
+            // Completing a QML delegate may change the model or delegate component
             if (m_syncPending) {
                 return;
             }
@@ -975,7 +975,7 @@ void ViewportLayout::syncDelegates()
 
 void ViewportLayout::createDelegate(Tile &tile, const QModelIndex &index)
 {
-    // Completing the delegate may replace m_delegate.
+    // Completing the delegate may replace m_delegate
     auto *component = m_delegate;
     auto *baseContext = component->creationContext();
     if (!baseContext) {

@@ -46,7 +46,7 @@ ViewportLayoutItem::ViewportLayoutItem(QObject *parent)
 
 void ViewportLayoutItem::setVolume(double volume)
 {
-    // qFuzzyCompare() cannot compare with zero, and zero is a regular volume. Qt's own remedy.
+    // qFuzzyCompare() cannot compare with zero, a regular volume here; adding 1.0 is Qt's own remedy
     if (qFuzzyCompare(1.0 + m_volume, 1.0 + volume)) {
         return;
     }
@@ -225,7 +225,7 @@ bool ViewportLayoutModel::canMerge(const QRect &cells) const
     if (!cells.isValid() || cells.size() == QSize(1, 1) || !QRect(QPoint(), m_size).contains(cells)) {
         return false;
     }
-    // A merged viewport is either all inside the cells or all outside.
+    // A merged viewport is either all inside the cells or all outside
     for (int row = 0; row < m_size.height(); ++row) {
         for (int column = 0; column < m_size.width(); ++column) {
             const QRect other(QPoint(column, row), span(index(row, column)));
@@ -243,7 +243,7 @@ bool ViewportLayoutModel::merge(const QRect &cells)
     if (!canMerge(cells)) {
         return false;
     }
-    // The viewports inside the cells are covered now, and normalizing unmerges them.
+    // The viewports inside the cells are covered now, and normalizing unmerges them
     setSpan(m_grid[cells.top()][cells.left()], cells.size());
     commitSpans();
     return true;
@@ -296,7 +296,7 @@ bool ViewportLayoutModel::resize(QSize size, CropPolicy policy)
         return true;
     }
 
-    // A merge that does not fit the new size is unmerged for good, while its cells are still there.
+    // A merge that does not fit the new size is unmerged for good, while its cells are still there
     if (normalizeSpans(size)) {
         emit spansChanged();
     }
@@ -377,7 +377,7 @@ void ViewportLayoutModel::fromJSValue(const QVariantMap &layout)
         size = {side, side};
     }
 
-    // Reset existing items cleanly when loading a preset.
+    // Reset existing items cleanly when loading a preset
     resize({0, 0}, CropPolicy::Discard);
     if (!resize(size, CropPolicy::Discard)) {
         return;

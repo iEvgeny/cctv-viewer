@@ -90,7 +90,7 @@ private:
 
     struct FullScreen {
         void cancelTransition();
-        // Returns true while the animation controls the geometry of the tile.
+        // Returns true while the animation controls the geometry of the tile
         bool animate(const Tile &tile, const QRectF &geometry);
 
         QPersistentModelIndex index;
@@ -156,7 +156,7 @@ class ViewportLayoutAttached : public QObject
 {
     Q_OBJECT
 
-    // The layout owns its delegates, so it outlives the attached objects that found it.
+    // The layout owns its delegates, so it outlives the attached objects that found it
     QMLAV_PROPERTY_CONST(ViewportLayout *, layout) = nullptr;
     QMLAV_PROPERTY_READONLY(bool, isCurrentItem, isCurrentItemChanged) = false;
     QMLAV_PROPERTY_READONLY(bool, selected, selectedChanged) = false;

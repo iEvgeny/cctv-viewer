@@ -339,7 +339,7 @@ void TestViewportLayout::resizePreservesSurvivingDelegates()
     scene.polish();
     QCOMPARE(layout.itemAt(5), kept.data());
     QVERIFY(model.resize({2, 2}));
-    // Flat index updates from 5 (row 1, col 1 in 4x3) to 3 (row 1, col 1 in 2x2).
+    // Flat index updates from 5 (row 1, col 1 in 4x3) to 3 (row 1, col 1 in 2x2)
     scene.polish();
     QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
     QVERIFY(!cropped);
@@ -373,7 +373,7 @@ void TestViewportLayout::delegateContextAndAttachedPropertiesWorkFromQml()
     QCOMPARE(last->property("cellIndex").toInt(), 3);
     QCOMPARE(last->property("cellRow").toInt(), 1);
     QCOMPARE(last->property("cellColumn").toInt(), 1);
-    // The injected context hides neither the global object nor the ids of the enclosing component.
+    // The injected context hides neither the global object nor the ids of the enclosing component
     QCOMPARE(last->property("globalValue").toInt(), 2);
     QCOMPARE(last->property("selectionHighlighted"), QVariant(false));
 
@@ -533,7 +533,7 @@ void TestViewportLayout::fullScreenExpandsExistingDelegateOverWholeLayout()
     QVERIFY(tile && peer);
     const QRectF tileBounds(tile->position(), tile->size());
     const QRectF peerBounds(peer->position(), peer->size());
-    // The cells leave bars above and below: the expanded viewport takes them as well.
+    // The cells leave bars above and below: the expanded viewport takes them as well
     const QRectF whole(0, 0, layout.width(), layout.height());
     QVERIFY(peerBounds.top() > 0);
     QCOMPARE(layout.indexAt(0, 0), -1);
@@ -664,7 +664,7 @@ void TestViewportLayout::toggleFullScreenAndClearSelectionActOnCurrentViewport()
     scene.polish();
     scene.focusWindow();
 
-    // Called the way QML does it.
+    // Called the way QML does it
     const auto toggleFullScreen = [&layout] {
         bool toggled = false;
         QMetaObject::invokeMethod(&layout, "toggleFullScreen", Q_RETURN_ARG(bool, toggled));
@@ -825,7 +825,7 @@ void TestViewportLayout::arrowNavigationKeepsRowOrColumn()
     QTest::keyClick(&scene.window, backward);
     QCOMPARE(scene.window.activeFocusItem(), first);
 
-    // With external focus on the merge there is no entry lane; start at its anchor.
+    // With external focus on the merge there is no entry lane; start at its anchor
     merged->forceActiveFocus();
     QTest::keyClick(&scene.window, forward);
     QCOMPARE(scene.window.activeFocusItem(), layout.itemAt(vertical ? 13 : 7));
@@ -889,7 +889,7 @@ void TestViewportLayout::shiftSelectionIncludesWholeEndpoint()
     QVERIFY(layout.multiSelection());
     QVERIFY(merged->property("selectionHighlighted").toBool());
 
-    // As in the old view, only the endpoint spans determine the bounds.
+    // As in the old view, only the endpoint spans determine the bounds
     QTest::keyClick(&scene.window, Qt::Key_Down, Qt::ShiftModifier);
     QCOMPARE(layout.selectedIndexes(), (QList<int>{2, 14}));
     QVERIFY(!merged->property("selectionHighlighted").toBool());

@@ -234,7 +234,7 @@ FocusScope {
                                 title: qsTr("Window division")
                                 palette.windowText: "white"
 
-                                // Disable controls when one of the viewports is in full-screen mode.
+                                // Disable controls when one of the viewports is in full-screen mode
                                 enabled: currentLayout.fullScreenIndex < 0
 
                                 Layout.fillWidth: true
@@ -462,7 +462,7 @@ FocusScope {
                             ColumnLayout {
                                 id: viewportLayout
 
-                                // Enabled only when any of the viewports are active.
+                                // Enabled only when any of the viewports are active
                                 enabled: rootSideBar.currentViewportIndex >= 0
                                 anchors.fill: parent
 

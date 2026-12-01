@@ -86,3 +86,6 @@ QT_QPA_PLATFORM=offscreen <build>/tests/test-viewport-layout
 Code documents itself. A comment is for what the code cannot say: a local trap, a non-obvious
 order of calls, a reason that would otherwise be "fixed" by the next reader. Design rationale and
 invariants of a module go into its `AGENTS.md`, not into comments.
+
+A one-line comment of a single sentence has no period at the end. A comment of several lines or
+sentences is punctuated as usual.

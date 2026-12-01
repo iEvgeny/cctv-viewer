@@ -71,7 +71,7 @@ ApplicationWindow {
         id: layoutCollectionSettings
 
         fileName: Context.config.fileName
-        // TODO: Rename to "ViewportLayoutCollection" when the config migrates to YAML.
+        // TODO: Rename to "ViewportLayoutCollection" when the config migrates to YAML
         category: "ViewportsLayoutsCollection"
 
         property int currentIndex

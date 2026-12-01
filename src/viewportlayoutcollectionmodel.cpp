@@ -110,7 +110,7 @@ QVariantList ViewportLayoutCollectionModel::toJSValue() const
 
 LayoutList ViewportLayoutCollectionModel::models()
 {
-    // The default list supports declarative appends; collection methods handle removal and replacement.
+    // The default list supports declarative appends; collection methods handle removal and replacement
     return LayoutList{
         this, nullptr,
         [](LayoutList *list, ViewportLayoutModel *model) {

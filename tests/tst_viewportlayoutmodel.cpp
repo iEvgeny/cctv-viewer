@@ -575,7 +575,7 @@ void TestViewportLayoutModel::clippedMergeIsUnmergedForGood()
     QVERIFY(model.merge(retainedMerge));
     QVERIFY(model.merge(clippedMerge));
     model.get(model.index(4, 4))->setUrl(QStringLiteral("cropped"));
-    // Announced while the cells are still there.
+    // Announced while the cells are still there
     QVector<QSize> spans;
     connect(&model, &ViewportLayoutModel::spansChanged, this, [&] {
         spans.append(model.size());

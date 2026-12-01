@@ -106,7 +106,7 @@ T.ViewportLayout {
             x: panX * viewport.width
             y: panY * viewport.height
 
-            // Animated apart from the size: a resize moves the picture at once.
+            // Animated apart from the size: a resize moves the picture at once
             property real panX: viewport.panX
             property real panY: viewport.panY
 
@@ -141,7 +141,7 @@ T.ViewportLayout {
                     viewport.forceActiveFocus();
                 }
 
-                // One notch of a regular mouse wheel is 120 units and changes the scale by 10%.
+                // One notch of a regular mouse wheel is 120 units and changes the scale by 10%
                 const delta = wheel.angleDelta.y / 120;
                 const zoomFactor = 1 + delta * 0.1;
                 viewport.zoomAt(wheel.x, wheel.y, viewport.zoomScale * zoomFactor);
