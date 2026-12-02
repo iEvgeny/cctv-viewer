@@ -3,13 +3,13 @@
 CCTV Viewer is a lightweight, low-latency player for multiple live streams. It uses FFmpeg to
 play RTSP and other streams in custom layouts.
 
-**Install:** [Snap Store][snap] · [Ubuntu PPA (nightly builds)][ppa]
+[![Snap Store: stable][snap-badge]][snap] [![Ubuntu PPA: nightly][ppa-badge]][ppa]
 
 ![Camera streams arranged in a viewport layout in CCTV Viewer](docs/screenshots/main-window.png)
 
 ## Installation
 
-### [Snap Store][snap]
+### Snap Store
 
 On Linux with [snapd](https://snapcraft.io/docs/installing-snapd):
 
@@ -19,7 +19,7 @@ sudo snap install cctv-viewer
 
 The snap includes FFmpeg and Qt.
 
-### [Ubuntu PPA][ppa]
+### Ubuntu PPA
 
 Launchpad checks `master` nightly and builds packages if there are new commits. Check the
 [PPA][ppa] for your Ubuntu release, then install with apt:
@@ -138,3 +138,5 @@ viewport layout design. Translations are in [translations/](translations/).
 
 [snap]: https://snapcraft.io/cctv-viewer
 [ppa]: https://launchpad.net/~ievgeny/+archive/ubuntu/cctv-viewer
+[snap-badge]: https://img.shields.io/badge/Snap_Store-stable-007D73?logo=snapcraft&logoColor=white
+[ppa-badge]: https://img.shields.io/badge/Ubuntu_PPA-nightly-E95420?logo=ubuntu&logoColor=white
