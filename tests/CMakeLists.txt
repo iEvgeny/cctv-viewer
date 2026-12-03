@@ -17,6 +17,8 @@ add_test(NAME viewport-layout-model COMMAND test-viewport-layout-model)
 
 add_executable(test-viewport-layout
     tst_viewportlayout.cpp
+    ../src/viewport.cpp
+    ../src/viewport.h
     ../src/viewportlayout.cpp
     ../src/viewportlayout.h
     ../src/viewportlayoutmodel.cpp

@@ -9,6 +9,7 @@
 #include "eventfilter.h"
 #include "singleapplication.h"
 #include "context.h"
+#include "viewport.h"
 #include "viewportlayoutcollectionmodel.h"
 #include "viewportlayout.h"
 
@@ -31,6 +32,9 @@ void registerQmlTypes()
     });
 
     qmlRegisterType<QmlAVPlayer>("CCTV_Viewer.Multimedia", 1, 0, "QmlAVPlayer");
+    // activeFocusOnTab comes from revision 1 of QQuickItem
+    qmlRegisterRevision<QQuickItem, 1>("CCTV_Viewer.Templates", 1, 0);
+    qmlRegisterType<Viewport>("CCTV_Viewer.Templates", 1, 0, "Viewport");
     qmlRegisterType<ViewportLayout>("CCTV_Viewer.Templates", 1, 0, "ViewportLayout");
     qmlRegisterType<ViewportLayoutItem>("CCTV_Viewer.Models", 1, 0, "ViewportLayoutItem");
     qmlRegisterType<ViewportLayoutModel>("CCTV_Viewer.Models", 1, 0, "ViewportLayoutModel");

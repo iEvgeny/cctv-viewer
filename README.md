@@ -58,13 +58,18 @@ The interface is available in English and Russian.
 | Drag, `Shift`+click, `Shift`+arrows | Select a block of cells |
 | Double-click, `F` | Expand a viewport to fill the layout, or restore it |
 | `Esc` | Clear the viewport selection and leave the expanded view |
-| `Ctrl`+wheel | Zoom at the cursor, up to 10×; expands the viewport if needed |
+| `Ctrl`+wheel | Zoom at the cursor, up to 10× |
+| `Ctrl`+left-button drag | Pan the zoomed picture |
 | `M` | Mute or unmute the current viewport |
 | `Delete` | Clear the selected viewports, keeping their geometry |
 | `Alt+1`…`Alt+9` | Switch to one of the first nine presets (outside kiosk mode) |
 | `Alt+←`, `Alt+→` | Switch to the previous or next preset |
 | `Space` | Pause or resume the preset carousel when enabled |
 | `F11` | Toggle full screen for the application window |
+
+With `Ctrl` held, the first step up on a tiled viewport expands it at 1× without zooming.
+Scroll down to 1× to see the whole picture while still expanded, then one more step down to
+return to the layout. In a 1×1 layout, the wheel zooms without expanding the viewport.
 
 ## Configuration
 

@@ -120,6 +120,17 @@ The layout of video viewports. Four classes, tested by `tests/tst_viewportlayout
 - An item can die before its delegate. The delegate data connects to `destroyed` before it creates
   the context, and sets `model` before the context object.
 
+## Picture zoom and pan
+
+- `Viewport` clips and transforms `contentItem`; its selection border stays outside that transform.
+  Ordinary mouse input still goes to `ViewportLayout`.
+- The picture rectangle is measured in fractions of the viewport size, so a resize preserves the
+  zoomed region. Wheel zoom is animated; Ctrl+left drag moves the visible picture directly. Pan is
+  bounded by the scaled content, and a hidden viewport resets its transform.
+- `contentZoomEnabled` is true for an expanded viewport or a 1x1 layout. The first wheel step up
+  otherwise expands the viewport at 1×. Zooming out stops at 1×; a further step down exits full
+  screen through `clearSelection()`, the same as Escape.
+
 ## Presets and the config
 
 - The config is read once, in `Component.onCompleted`, and never re-read. The `changed`

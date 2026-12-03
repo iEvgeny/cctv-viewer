@@ -158,6 +158,7 @@ set(PROJ_FILES
     src/config.cpp src/config.h
     src/context.cpp src/context.h
     src/eventfilter.h src/eventfilter.cpp
+    src/viewport.cpp src/viewport.h
     src/viewportlayout.cpp src/viewportlayout.h
     src/viewportlayoutmodel.cpp src/viewportlayoutmodel.h
     src/viewportlayoutcollectionmodel.cpp src/viewportlayoutcollectionmodel.h

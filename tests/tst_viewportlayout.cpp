@@ -8,11 +8,14 @@
 #include <QEvent>
 #include <QFocusEvent>
 #include <QImage>
+#include <QMouseEvent>
 #include <QQmlEngine>
 #include <QQuickRenderControl>
 #include <QQuickWindow>
 #include <QSignalSpy>
 #include <QTest>
+
+#include "viewport.h"
 
 namespace {
 
@@ -96,9 +99,42 @@ struct Scene {
         QCoreApplication::sendEvent(&window, &event);
     }
 
+    bool useZoomDelegate()
+    {
+        zoomDelegate.setData(R"(
+            import QtQuick 2.12
+            import CCTV_Viewer.Templates 1.0
+
+            Viewport {
+                readonly property ViewportLayout layout: ViewportLayout.layout
+                contentZoomEnabled: ViewportLayout.fullScreen
+                                    || (layout.model ? layout.model.size === Qt.size(1, 1) : false)
+                activeFocusOnTab: layout.fullScreenIndex < 0 || ViewportLayout.fullScreen
+            }
+        )", QUrl());
+        if (!zoomDelegate.isReady()) {
+            return false;
+        }
+        layout->setDelegate(&zoomDelegate);
+        return true;
+    }
+
+    void wheel(QPoint point, QPoint delta, Qt::KeyboardModifiers modifiers = Qt::ControlModifier)
+    {
+        QWheelEvent event(point, window.mapToGlobal(point), {}, delta, Qt::NoButton, modifiers, Qt::NoScrollPhase, false);
+        QCoreApplication::sendEvent(&window, &event);
+    }
+
+    void dragTo(QPoint point, Qt::KeyboardModifiers modifiers)
+    {
+        QMouseEvent event(QEvent::MouseMove, point, point, window.mapToGlobal(point), Qt::NoButton, Qt::LeftButton, modifiers);
+        QCoreApplication::sendEvent(&window, &event);
+    }
+
     QQuickRenderControl renderControl;
     QQuickWindow window{&renderControl};
     QQmlEngine engine;
+    QQmlComponent zoomDelegate{&engine};
     std::unique_ptr<QObject> root;
     QQuickItem *container = nullptr;
     ViewportLayout *layout = nullptr;
@@ -180,6 +216,9 @@ private slots:
     void shiftSelectionIncludesWholeEndpoint();
     void selectionStaysWhenFocusGoesToSidebar();
     void mouseSelectsWholeBlocksAndTogglesFullScreen();
+    void wheelZoomKeepsUnitScaleStep_data();
+    void wheelZoomKeepsUnitScaleStep();
+    void dragPansZoomedPictureWithControl();
     void mergeAndDeleteActOnSelectedViewports();
     void mergesRectangularSelection_data();
     void mergesRectangularSelection();
@@ -197,6 +236,8 @@ void TestViewportLayout::initTestCase()
     qRegisterMetaType<int>("QmlAVPropertyType<int>");
     qRegisterMetaType<ViewportLayoutModel *>("QmlAVPropertyType<ViewportLayoutModel*>");
     QQuickWindow::setSceneGraphBackend(QSGRendererInterface::Software);
+    qmlRegisterRevision<QQuickItem, 1>("CCTV_Viewer.Templates", 1, 0);
+    qmlRegisterType<Viewport>("CCTV_Viewer.Templates", 1, 0, "Viewport");
     qmlRegisterType<ViewportLayout>("CCTV_Viewer.Templates", 1, 0, "ViewportLayout");
     qmlRegisterType<ViewportLayoutItem>("CCTV_Viewer.Models", 1, 0, "ViewportLayoutItem");
     qmlRegisterType<ViewportLayoutModel>("CCTV_Viewer.Models", 1, 0, "ViewportLayoutModel");
@@ -976,6 +1017,128 @@ void TestViewportLayout::mouseSelectsWholeBlocksAndTogglesFullScreen()
     QCOMPARE(layout.fullScreenIndex(), -1);
     QCOMPARE(layout.currentIndex(), -1);
     QCOMPARE(layout.currentItem(), nullptr);
+}
+
+void TestViewportLayout::wheelZoomKeepsUnitScaleStep_data()
+{
+    QTest::addColumn<QSize>("size");
+    QTest::newRow("multiple-viewports") << QSize(2, 2);
+    QTest::newRow("single-viewport") << QSize(1, 1);
+}
+
+void TestViewportLayout::wheelZoomKeepsUnitScaleStep()
+{
+    QFETCH(QSize, size);
+    Scene scene;
+    QVERIFY2(scene.layout, qPrintable(scene.error));
+    QVERIFY2(scene.useZoomDelegate(), qPrintable(scene.zoomDelegate.errorString()));
+    auto &layout = *scene.layout;
+    scene.window.resize(601, 321);
+    QVERIFY(layout.model()->resize(size));
+    scene.polish();
+    scene.focusWindow();
+
+    const bool expands = size != QSize(1, 1);
+    const int index = size.width() * size.height() - 1;
+    auto *tile = qobject_cast<Viewport *>(layout.itemAt(index));
+    QVERIFY(tile);
+    const auto *picture = tile->contentItem();
+    const QRectF original(tile->position(), tile->size());
+    const QPoint point = layout.mapToScene(original.center()).toPoint();
+    scene.wheel(point, {0, -120});
+    scene.wheel(point, {120, 0});
+    scene.wheel(point, {0, 120}, Qt::NoModifier);
+    QCOMPARE(layout.fullScreenIndex(), -1);
+    QCOMPARE(picture->scale(), 1.0);
+
+    if (expands) {
+        QTest::mouseClick(&scene.window, Qt::LeftButton, Qt::NoModifier, point);
+        QCOMPARE(layout.currentIndex(), index);
+        QTest::mouseDClick(&scene.window, Qt::LeftButton, Qt::NoModifier, point);
+        QCOMPARE(layout.fullScreenIndex(), index);
+        scene.polish();
+        scene.wheel(point, {0, -120});
+        QCOMPARE(layout.fullScreenIndex(), -1);
+        scene.polish();
+
+        scene.wheel(point, {0, 240});
+        QCOMPARE(layout.fullScreenIndex(), index);
+        scene.polish();
+        QTRY_COMPARE(tile->size(), layout.size());
+        QCOMPARE(picture->scale(), 1.0);
+        QCOMPARE(picture->position(), QPointF());
+    }
+
+    const QPoint zoomedCenter = tile->mapToScene(tile->boundingRect().center()).toPoint();
+    const int expandedIndex = expands ? index : -1;
+    scene.wheel(zoomedCenter, {0, 240});
+    QCOMPARE(layout.fullScreenIndex(), expandedIndex);
+    QTRY_COMPARE(picture->scale(), 1.2);
+
+    scene.wheel(zoomedCenter, {0, -120});
+    QCOMPARE(layout.fullScreenIndex(), expandedIndex);
+    QTRY_COMPARE(picture->scale(), 1.08);
+    scene.wheel(zoomedCenter, {0, -1200});
+    QCOMPARE(layout.fullScreenIndex(), expandedIndex);
+    QTRY_COMPARE(picture->scale(), 1.0);
+    QCOMPARE(picture->position(), QPointF());
+
+    scene.wheel(zoomedCenter, {0, -120});
+    QCOMPARE(layout.fullScreenIndex(), -1);
+    QCOMPARE(layout.currentIndex(), expands ? -1 : index);
+    scene.polish();
+    QTRY_COMPARE(QRectF(tile->position(), tile->size()), original);
+}
+
+void TestViewportLayout::dragPansZoomedPictureWithControl()
+{
+    Scene scene;
+    QVERIFY2(scene.layout, qPrintable(scene.error));
+    QVERIFY2(scene.useZoomDelegate(), qPrintable(scene.zoomDelegate.errorString()));
+    auto &layout = *scene.layout;
+    scene.window.resize(601, 321);
+    QVERIFY(layout.model()->resize({2, 2}));
+    scene.polish();
+    scene.focusWindow();
+    auto *tile = qobject_cast<Viewport *>(layout.itemAt(0));
+    QVERIFY(tile);
+    const auto *picture = tile->contentItem();
+    scene.wheel(layout.mapToScene(center(tile)).toPoint(), {0, 120});
+    QCOMPARE(layout.fullScreenIndex(), 0);
+    scene.polish();
+    QTRY_COMPARE(tile->size(), layout.size());
+
+    const QPoint from = layout.mapToScene(center(tile)).toPoint();
+    scene.wheel(from, {0, 1200});
+    QTRY_COMPARE(picture->scale(), 2.0);
+    const QPoint delta(30, -20);
+    const auto initial = picture->position();
+    QTest::mousePress(&scene.window, Qt::LeftButton, Qt::NoModifier, from);
+    scene.dragTo(from + delta, Qt::NoModifier);
+    QCOMPARE(picture->position(), initial);
+    QTest::mouseRelease(&scene.window, Qt::LeftButton, Qt::NoModifier, from + delta);
+
+    QTest::mousePress(&scene.window, Qt::LeftButton, Qt::ControlModifier, from);
+    scene.dragTo(from + delta, Qt::ControlModifier);
+    QCOMPARE(picture->position(), initial + delta);
+    scene.dragTo(from + 2 * delta, Qt::NoModifier);
+    QCOMPARE(picture->position(), initial + delta);
+    QTest::mouseRelease(&scene.window, Qt::LeftButton, Qt::NoModifier, from + 2 * delta);
+
+    QTest::mousePress(&scene.window, Qt::LeftButton, Qt::ControlModifier, from);
+    scene.dragTo(from + QPoint(1000, 1000), Qt::ControlModifier);
+    QCOMPARE(picture->position(), QPointF());
+    scene.dragTo(from - QPoint(1000, 1000), Qt::ControlModifier);
+    QCOMPARE(picture->position(), QPointF(-tile->width(), -tile->height()));
+    QTest::mouseRelease(&scene.window, Qt::LeftButton, Qt::ControlModifier, from);
+
+    layout.setSize({601, 300});
+    scene.polish();
+    QCOMPARE(picture->position(), QPointF(-tile->width(), -tile->height()));
+
+    layout.setVisible(false);
+    QCOMPARE(picture->scale(), 1.0);
+    QCOMPARE(picture->position(), QPointF());
 }
 
 void TestViewportLayout::mergeAndDeleteActOnSelectedViewports()

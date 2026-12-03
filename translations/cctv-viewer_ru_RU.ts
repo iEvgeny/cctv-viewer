@@ -330,13 +330,13 @@ They are kept until the application is closed.</source>
 <context>
     <name>ViewportLayout</name>
     <message>
-        <location filename="../src/ViewportLayout.qml" line="27"/>
+        <location filename="../src/ViewportLayout.qml" line="26"/>
         <source>F</source>
         <comment>Shortcut</comment>
         <translation>А</translation>
     </message>
     <message>
-        <location filename="../src/ViewportLayout.qml" line="29"/>
+        <location filename="../src/ViewportLayout.qml" line="28"/>
         <source>M</source>
         <comment>Shortcut</comment>
         <translation>Ь</translation>
