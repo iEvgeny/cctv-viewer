@@ -366,13 +366,13 @@ They are kept until the application is closed.</source>
 <context>
     <name>ViewportLayout</name>
     <message>
-        <location filename="../src/ViewportLayout.qml" line="26"/>
+        <location filename="../src/ViewportLayout.qml" line="27"/>
         <source>F</source>
         <comment>Shortcut</comment>
         <translation>А</translation>
     </message>
     <message>
-        <location filename="../src/ViewportLayout.qml" line="28"/>
+        <location filename="../src/ViewportLayout.qml" line="29"/>
         <source>M</source>
         <comment>Shortcut</comment>
         <translation>Ь</translation>

@@ -1,3 +1,4 @@
+import QtQml 2.12
 import QtQuick 2.12
 import QtMultimedia 5.12
 import CCTV_Viewer.Core 1.0
@@ -75,10 +76,13 @@ T.ViewportLayout {
         readonly property bool transitioning: pendingSlot !== ""
         // Set briefly when the full-quality stream could not be opened.
         property real failedAt: -1
+        // Keep the layout stream after a failed full-quality swap. Reset when the
+        // user edits a URL or turns the full-quality switch back on.
+        property bool fullFailed: false
 
         // No swap when the layout already shows the full-quality URL (the global
         // setting is off) or when the viewport has no alternate URL.
-        readonly property string desiredSlot: (fullQuality
+        readonly property string desiredSlot: (fullQuality && !fullFailed
             && layoutUrl.toString() !== model.altUrl.toString()) ? "full" : "low"
 
         readonly property bool hasAudio: showingSlot === "full" ? fullSlot.hasAudio : lowSlot.hasAudio
@@ -107,11 +111,16 @@ T.ViewportLayout {
         }
 
         // Keep the visible stream on screen and stop claiming a full-quality stream
-        // that cannot play.
+        // that cannot play. The always/whole-layout cases also need the local
+        // fullFailed flag: clearing the settings alone cannot make them fall back.
         function abortTransition() {
             if (pendingSlot === "full") {
+                pendingSlot = "";
                 failedAt = Date.now();
+                fullFailed = true;
                 model.useAltUrl = false;
+                model.alwaysUseAltUrl = false;
+                return;
             }
             pendingSlot = "";
         }
@@ -119,6 +128,31 @@ T.ViewportLayout {
         onDesiredSlotChanged: updateTransition()
         onBackgroundStoppedChanged: updateTransition()
         Component.onCompleted: updateTransition()
+
+        Connections {
+            target: model
+
+            function onUrlChanged() {
+                viewport.fullFailed = false;
+                viewport.updateTransition();
+            }
+            function onAltUrlChanged() {
+                viewport.fullFailed = false;
+                viewport.updateTransition();
+            }
+            function onUseAltUrlChanged() {
+                if (model.useAltUrl) {
+                    viewport.fullFailed = false;
+                }
+                viewport.updateTransition();
+            }
+            function onAlwaysUseAltUrlChanged() {
+                if (model.alwaysUseAltUrl) {
+                    viewport.fullFailed = false;
+                }
+                viewport.updateTransition();
+            }
+        }
 
         // A stream that never yields a frame (unreachable host, stalled demuxer)
         // must not leave the viewport waiting forever.

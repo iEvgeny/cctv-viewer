@@ -104,8 +104,9 @@ The layout of video viewports. Four classes, tested by `tests/tst_viewportlayout
 - Each delegate owns two players: `lowSlot` shows the layout stream, `fullSlot` the full-quality
   one. The incoming player loads while the outgoing one stays visible and takes over on its first
   frame (`hasVideo`), so expanding never shows a black tile. `InvalidMedia`/`NoMedia` while a swap
-  is pending aborts it, clears `useAltUrl` for that viewport and keeps the visible stream; a swap
-  without a picture is abandoned after 15 s.
+  is pending aborts it, clears `useAltUrl` and `alwaysUseAltUrl` for that viewport and keeps the
+  visible stream; `fullFailed` keeps `wholeLayout` viewports on the layout stream until the user
+  retries. A swap without a picture is abandoned after 15 s.
 - The context of a delegate exposes `index`, `row`, `column` and `model`. `model` is the
   `ViewportLayoutItem` of the cell; it is the context object as well, so its properties are
   available unqualified. Nothing is copied.
