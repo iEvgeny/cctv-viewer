@@ -152,6 +152,34 @@ They are kept until the application is closed.</source>
         <source>Hide cursor in full screen mode</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Extract all camera logins and passwords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Move credentials from all camera URLs into the per-camera fields</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Camera credentials</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extract login and password from all camera URLs?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All presets will be modified. Viewports with different credentials in their URLs are skipped.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No login or password found in camera URLs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extracted from %1 viewport(s); skipped %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SideBar</name>

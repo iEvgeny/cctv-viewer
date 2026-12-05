@@ -63,6 +63,10 @@ including the full-quality URL when it is configured; if the URLs contain differ
 the button leaves them untouched and asks you to keep the credentials in the URLs or make them
 the same.
 
+**Settings → Viewport → Extract all camera logins and passwords** repeats the same operation for
+every viewport in every preset. Viewports whose URL fields contain different credential pairs are
+skipped, so this global action cannot silently mix two cameras.
+
 Passwords are stored in the configuration file in plain text; the masked field only prevents
 casual viewing in the interface.
 

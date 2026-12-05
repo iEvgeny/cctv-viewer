@@ -157,31 +157,67 @@
     </message>
     <message>
         <location filename="../src/SettingsDialog.qml" line="82"/>
+        <source>Extract all camera logins and passwords</source>
+        <translation>Вынести логины и пароли всех камер</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="86"/>
+        <source>Move credentials from all camera URLs into the per-camera fields</source>
+        <translation>Перенести учётные данные из всех URL камер в поля каждой камеры</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="92"/>
         <source>Default FFmpeg options</source>
         <translation>Опции FFmpeg по умолчанию</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="96"/>
+        <location filename="../src/SettingsDialog.qml" line="106"/>
         <source>Viewport layout</source>
         <translation>Макет вьюпортов</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="116"/>
+        <location filename="../src/SettingsDialog.qml" line="126"/>
         <source>Presets</source>
         <translation>Пресеты</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="129"/>
+        <location filename="../src/SettingsDialog.qml" line="139"/>
         <source>Run presets carousel with interval (sec.):</source>
         <translation>Запустить карусель пресетов с интервалом (сек.):</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="106"/>
+        <location filename="../src/SettingsDialog.qml" line="176"/>
+        <location filename="../src/SettingsDialog.qml" line="198"/>
+        <source>Camera credentials</source>
+        <translation>Учётные данные камеры</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="178"/>
+        <source>Extract login and password from all camera URLs?</source>
+        <translation>Вынести логин и пароль из всех URL камер?</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="179"/>
+        <source>All presets will be modified. Viewports with different credentials in their URLs are skipped.</source>
+        <translation>Все пресеты будут изменены. Вьюпорты с разными учётными данными в URL пропускаются.</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="185"/>
+        <source>No login or password found in camera URLs.</source>
+        <translation>В URL камер не найдены логины или пароли.</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="187"/>
+        <source>Extracted from %1 viewport(s); skipped %2.</source>
+        <translation>Вынесено из %1 вьюпортов; пропущено %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="116"/>
         <source>Keep viewports outside the layout when it shrinks</source>
         <translation>Сохранять вьюпорты за пределами макета при его уменьшении</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="110"/>
+        <location filename="../src/SettingsDialog.qml" line="120"/>
         <source>Hidden viewports are restored when the layout is expanded again.
 They are kept until the application is closed.</source>
         <translation>Скрытые вьюпорты восстанавливаются при повторном расширении макета.
