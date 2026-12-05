@@ -113,6 +113,8 @@ ApplicationWindow {
         category: "Viewport"
 
         property bool unmuteWhenFullScreen: false
+        property bool showStreamBitrate: false
+        property int bitrateOverlayCorner: 2 // 0: top-left, 1: top-right, 2: bottom-left, 3: bottom-right
     }
 
     Settings {

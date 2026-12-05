@@ -3,6 +3,7 @@ import QtMultimedia 5.12
 import CCTV_Viewer.Core 1.0
 import CCTV_Viewer.Templates 1.0 as T
 import CCTV_Viewer.Models 1.0
+import CCTV_Viewer.Utils 1.0
 
 T.ViewportLayout {
     id: root
@@ -57,6 +58,10 @@ T.ViewportLayout {
         readonly property bool hasAudio: player.hasAudio
         readonly property bool fullScreen: T.ViewportLayout.fullScreen
         readonly property bool highlighted: root.multiSelection && T.ViewportLayout.selected
+        readonly property real streamBitrate: {
+            BitrateMonitor.revision;
+            return BitrateMonitor.rateFor(model.url);
+        }
 
         contentZoomEnabled: fullScreen || (root.model ? root.model.size === Qt.size(1, 1) : false)
         activeFocusOnTab: root.fullScreenIndex < 0 || fullScreen
@@ -78,6 +83,27 @@ T.ViewportLayout {
             color: viewport.highlighted ? "#4000a8ff" : "transparent"
             border.width: (viewport.activeFocus && !Context.config.kioskMode) ? 1 : 0
             border.color: "#00dd00"
+        }
+
+        Rectangle {
+            x: viewportSettings.bitrateOverlayCorner % 2 === 0 ? 6 : parent.width - width - 6
+            y: viewportSettings.bitrateOverlayCorner < 2 ? 6 : parent.height - height - 6
+            width: bitrateText.implicitWidth + 10
+            height: bitrateText.implicitHeight + 4
+            radius: 3
+            color: "#B3000000"
+            visible: viewportSettings.showStreamBitrate && model.url.length > 0
+            z: 4
+
+            Text {
+                id: bitrateText
+                anchors.centerIn: parent
+                color: viewport.streamBitrate > 0.01 ? "#7CFFB2" : "#C8C8C8"
+                font.pointSize: rootWindow.font.pointSize * 0.8
+                text: viewport.streamBitrate < 0
+                    ? "—"
+                    : viewport.streamBitrate.toFixed(2) + " Mbit/s"
+            }
         }
     }
 }

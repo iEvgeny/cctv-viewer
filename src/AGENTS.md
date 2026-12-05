@@ -131,6 +131,15 @@ The layout of video viewports. Four classes, tested by `tests/tst_viewportlayout
   otherwise expands the viewport at 1×. Zooming out stops at 1×; a further step down exits full
   screen through `clearSelection()`, the same as Escape.
 
+## Bitrate display
+
+- `BitrateMonitor` samples `ss -H -tinp` once per second, keeps only sockets owned by the
+  application PID and maps their cumulative `bytes_received` to remote endpoints. `rateFor(url)`
+  resolves the URL host once and returns Mbit/s, or `-1` when no matching socket is open.
+- The overlay is Linux-only, uses `iproute2`, and is reliable only for RTSP over TCP. It is off
+  unless `showStreamBitrate` is enabled. `bitrateOverlayCorner` selects one of the four tile
+  corners; the overlay is positioned with `x`/`y` bindings so it follows resizes.
+
 ## Presets and the config
 
 - The config is read once, in `Component.onCompleted`, and never re-read. The `changed`

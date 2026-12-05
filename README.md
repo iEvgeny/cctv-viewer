@@ -50,6 +50,19 @@ The interface is available in English and Russian.
    For a wall display, enable the preset carousel in **Settings → Presets** and set the time
    between layouts.
 
+### Stream bitrate
+
+The Linux build can show the current incoming bitrate on each viewport. Enable
+**Settings → Viewport → Show stream bitrate on viewports**; the value is sampled once per second
+from the process RTSP sockets with `ss`, so `iproute2` must be installed. A dash means that no
+matching socket is open, and `0.00 Mbit/s` means the socket is open but no data arrived in the
+last second. The counter is most reliable with `rtsp_transport=tcp`; UDP traffic may not be
+reported. The overlay is off by default.
+
+The **Bitrate position** setting selects one of the four corners of each viewport; the default is
+the bottom-left corner. The overlay is redrawn once per second and does not affect mouse input or
+zoom/pan.
+
 ## Keyboard and mouse
 
 | Input | Action |

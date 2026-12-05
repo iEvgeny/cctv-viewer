@@ -78,6 +78,28 @@ Dialog {
                     text: qsTr("Unmute when the viewport is in full screen mode")
                 }
 
+                CheckBox {
+                    id: showStreamBitrateCheckBox
+
+                    text: qsTr("Show stream bitrate on viewports")
+                }
+
+                Label {
+                    text: qsTr("Bitrate position")
+                }
+
+                ComboBox {
+                    id: bitrateCornerComboBox
+
+                    Layout.fillWidth: true
+                    model: [
+                        qsTr("Top left"),
+                        qsTr("Top right"),
+                        qsTr("Bottom left"),
+                        qsTr("Bottom right")
+                    ]
+                }
+
                 Label {
                     text: qsTr("Default FFmpeg options")
                 }
@@ -171,6 +193,10 @@ Dialog {
 
         unmuteWhenFullScreenCheckBox.checked = viewportSettings.unmuteWhenFullScreen;
 
+        showStreamBitrateCheckBox.checked = viewportSettings.showStreamBitrate;
+
+        bitrateCornerComboBox.currentIndex = Math.max(0, Math.min(3, viewportSettings.bitrateOverlayCorner));
+
         keepCroppedViewportsCheckBox.checked = viewportLayoutSettings.keepCroppedViewports;
 
         carouselRunningCheckBox.checked = presetsSettings.carouselRunning;
@@ -196,6 +222,10 @@ Dialog {
         viewSettings.hideCursorWhenFullScreen = hideCursorWhenFullScreenCheckBox.checked;
 
         viewportSettings.unmuteWhenFullScreen = unmuteWhenFullScreenCheckBox.checked;
+
+        viewportSettings.showStreamBitrate = showStreamBitrateCheckBox.checked;
+
+        viewportSettings.bitrateOverlayCorner = bitrateCornerComboBox.currentIndex;
 
         viewportLayoutSettings.keepCroppedViewports = keepCroppedViewportsCheckBox.checked;
 

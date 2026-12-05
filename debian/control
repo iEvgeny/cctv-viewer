@@ -29,6 +29,7 @@ Vcs-Browser: https://github.com/iEvgeny/cctv-viewer
 Package: cctv-viewer
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends},
+         iproute2,
          libqt5multimedia5-plugins,
          qtwayland5,
          qml-module-qtquick-layouts,
