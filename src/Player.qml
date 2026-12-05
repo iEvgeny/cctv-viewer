@@ -16,20 +16,108 @@ FocusScope {
     property alias volume: qmlAvPlayer.volume
     readonly property alias hasAudio: qmlAvPlayer.hasAudio
 
+    property int stallTimeout: 5000
+    property int firstFrameTimeout: 15000
+    property double lastFrameAt: 0
+    property int reconnectAttempt: 0
+    property bool reconnecting: false
+    readonly property bool streamActive: visible
+        && qmlAvPlayer.playbackState === MediaPlayer.PlayingState
+
+    function resetWatchdog() {
+        lastFrameAt = Date.now();
+        reconnectAttempt = 0;
+        reconnecting = false;
+        retryTimer.stop();
+    }
+
+    function restartStalledStream() {
+        if (reconnecting || !streamActive) {
+            return;
+        }
+
+        reconnecting = true;
+        ++reconnectAttempt;
+        qmlAvPlayer.autoPlay = false;
+        qmlAvPlayer.stop();
+        message.text = qsTr("Reconnecting...");
+
+        const delay = Math.min(30000, Math.pow(2, Math.min(reconnectAttempt - 1, 5)) * 1000);
+        retryTimer.interval = delay;
+        retryTimer.start();
+        console.log(qsTr("Stream stalled for %1 ms; reconnect attempt %2")
+                    .arg(stallTimeout)
+                    .arg(reconnectAttempt));
+    }
+
+    function checkForStalledStream() {
+        if (!streamActive || reconnecting) {
+            return;
+        }
+
+        const timeout = qmlAvPlayer.hasVideo ? stallTimeout : firstFrameTimeout;
+        if (lastFrameAt > 0 && Date.now() - lastFrameAt >= timeout) {
+            restartStalledStream();
+        }
+    }
+
     onVisibleChanged: {
         if (visible) {
+            resetWatchdog();
             if (!timer.running) {
                 timer.start();
             }
         } else {
             timer.stop();
+            retryTimer.stop();
+            reconnecting = false;
             qmlAvPlayer.autoPlay = false;
             qmlAvPlayer.stop();
         }
     }
+    onSourceChanged: resetWatchdog()
+    onStreamActiveChanged: {
+        if (streamActive) {
+            resetWatchdog();
+        }
+    }
     Component.onCompleted: {
         if (visible) {
+            resetWatchdog();
             timer.start();
+        }
+    }
+
+    Connections {
+        target: qmlAvPlayer
+
+        function onVideoFramePresented() {
+            lastFrameAt = Date.now();
+            reconnectAttempt = 0;
+            reconnecting = false;
+            retryTimer.stop();
+        }
+    }
+
+    Timer {
+        id: frameWatchdog
+
+        interval: 1000
+        repeat: true
+        running: root.streamActive
+        onTriggered: root.checkForStalledStream()
+    }
+
+    Timer {
+        id: retryTimer
+
+        onTriggered: {
+            if (!root.visible) {
+                return;
+            }
+            qmlAvPlayer.autoPlay = true;
+            lastFrameAt = Date.now();
+            reconnecting = false;
         }
     }
 
@@ -69,7 +157,7 @@ FocusScope {
             id: message
 
             color: "white"
-            visible: qmlAvPlayer.status !== MediaPlayer.Buffered
+            visible: root.reconnecting || qmlAvPlayer.status !== MediaPlayer.Buffered
             anchors.centerIn: parent
         }
 

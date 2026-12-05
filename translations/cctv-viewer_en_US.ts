@@ -58,6 +58,14 @@
         <source>Error!</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Reconnecting...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stream stalled for %1 ms; reconnect attempt %2</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QGuiApplication</name>
