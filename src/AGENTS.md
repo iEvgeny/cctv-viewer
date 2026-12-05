@@ -94,10 +94,12 @@ The layout of video viewports. Four classes, tested by `tests/tst_viewportlayout
 
 - One delegate `Item` per viewport; a covered cell has none. The layout controls the geometry and
   the z of a delegate. `m_tiles` are row-major slots for the last synchronized size.
-- The delegate plays `url` in the layout and `altUrl` when it is expanded or fills the whole
-  layout. With `stopBackgroundStreams`, the other delegates stop their players while a viewport
-  is expanded; `Player.playing` is separate from `visible` so a hidden delegate does not restart
-  by itself.
+- The delegate plays `url` in the layout when `useLowQualityStreamInLayout` is on, and uses
+  `altUrl` when it is expanded or fills the whole layout. With the layout setting off, `altUrl`
+  is also used in the layout when it is set.
+- With `stopBackgroundStreams`, the other delegates stop their players while a viewport is
+  expanded. The setting is off by default. `Player.playing` is separate from `visible` so a hidden
+  delegate does not restart by itself.
 - The context of a delegate exposes `index`, `row`, `column` and `model`. `model` is the
   `ViewportLayoutItem` of the cell; it is the context object as well, so its properties are
   available unqualified. Nothing is copied.

@@ -61,12 +61,15 @@ A viewport can store two URLs:
 
 The **Use full quality URL when viewport is expanded** checkbox disables the switch per viewport.
 A viewport that fills the whole layout uses the full quality URL without entering full screen.
+The global **Use low-quality stream in the layout** setting in **Settings → Viewport** makes the
+layout use the full quality URL when it is available; it is enabled by default.
 
-By default, other viewports stop their streams while a viewport is expanded. This closes their
-RTSP sessions and reduces network and decoding load. It can be disabled in
-**Settings → Viewport → Stop background streams when a viewport is expanded**. With RTSP over
-UDP the camera may keep sending packets for a while after the session is closed; use the
-`rtsp_transport=tcp` FFmpeg option when deterministic teardown matters.
+By default, other viewports keep their streams while a viewport is expanded. Enable
+**Settings → Viewport → Stop other camera streams while a viewport is expanded** to close their
+RTSP sessions and stop decoding. This reduces network and decoding load, but the background
+pictures will reload when the expanded viewport is restored. With RTSP over UDP the camera may
+keep sending packets for a while after the session is closed; use the `rtsp_transport=tcp`
+FFmpeg option when deterministic teardown matters.
 
 ## Keyboard and mouse
 

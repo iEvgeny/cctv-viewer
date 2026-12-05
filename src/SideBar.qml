@@ -506,6 +506,7 @@ FocusScope {
                                             }
                                             currentViewportItem.altUrl = currentViewportItem.url;
                                             altUrlField.forceActiveFocus();
+                                            altUrlField.cursorPosition = altUrlField.text.length;
                                         }
                                     }
                                 }

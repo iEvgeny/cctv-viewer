@@ -79,9 +79,15 @@ Dialog {
                 }
 
                 CheckBox {
+                    id: useLowQualityStreamInLayoutCheckBox
+
+                    text: qsTr("Use low-quality stream in the layout")
+                }
+
+                CheckBox {
                     id: stopBackgroundStreamsCheckBox
 
-                    text: qsTr("Stop background streams when a viewport is expanded")
+                    text: qsTr("Stop other camera streams while a viewport is expanded")
                 }
 
                 Label {
@@ -177,6 +183,8 @@ Dialog {
 
         unmuteWhenFullScreenCheckBox.checked = viewportSettings.unmuteWhenFullScreen;
 
+        useLowQualityStreamInLayoutCheckBox.checked = viewportSettings.useLowQualityStreamInLayout;
+
         stopBackgroundStreamsCheckBox.checked = viewportSettings.stopBackgroundStreams;
 
         keepCroppedViewportsCheckBox.checked = viewportLayoutSettings.keepCroppedViewports;
@@ -204,6 +212,8 @@ Dialog {
         viewSettings.hideCursorWhenFullScreen = hideCursorWhenFullScreenCheckBox.checked;
 
         viewportSettings.unmuteWhenFullScreen = unmuteWhenFullScreenCheckBox.checked;
+
+        viewportSettings.useLowQualityStreamInLayout = useLowQualityStreamInLayoutCheckBox.checked;
 
         viewportSettings.stopBackgroundStreams = stopBackgroundStreamsCheckBox.checked;
 

@@ -153,7 +153,11 @@ They are kept until the application is closed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Stop background streams when a viewport is expanded</source>
+        <source>Use low-quality stream in the layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stop other camera streams while a viewport is expanded</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -261,10 +265,6 @@ They are kept until the application is closed.</source>
     </message>
     <message>
         <source>Full quality URL (on expand)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Copy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

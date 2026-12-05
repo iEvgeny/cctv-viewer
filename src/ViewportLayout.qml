@@ -62,6 +62,8 @@ T.ViewportLayout {
             : false
         readonly property bool fullQuality: model.useAltUrl && model.altUrl.length > 0
             && (fullScreen || wholeLayout)
+        readonly property url layoutUrl: (viewportSettings.useLowQualityStreamInLayout
+            || model.altUrl.length === 0) ? model.url : model.altUrl
         readonly property bool backgroundStopped: viewportSettings.stopBackgroundStreams
             && root.fullScreenIndex >= 0 && !fullScreen
 
@@ -74,7 +76,7 @@ T.ViewportLayout {
             parent: viewport.contentItem
             anchors.fill: parent
             color: root.color
-            source: fullQuality ? model.altUrl : model.url
+            source: fullQuality ? model.altUrl : layoutUrl
             playing: root.visible && !backgroundStopped
             volume: (viewport.fullScreen && viewportSettings.unmuteWhenFullScreen) ? 1 : model.volume
             avOptions: model.avFormatOptions
