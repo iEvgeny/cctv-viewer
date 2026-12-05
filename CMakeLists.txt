@@ -109,7 +109,7 @@ add_compile_definitions(QT_DISABLE_DEPRECATED_BEFORE=0x050F00)
 #    endif()
 #endif()
 
-set(QT_LINK_DEPENDENCIES Core Quick Multimedia)
+set(QT_LINK_DEPENDENCIES Core Quick Multimedia Network)
 
 if (ANDROID)
     list(APPEND QT_LINK_DEPENDENCIES Svg)
@@ -158,6 +158,7 @@ set(PROJ_FILES
     src/config.cpp src/config.h
     src/context.cpp src/context.h
     src/eventfilter.h src/eventfilter.cpp
+    src/bitratemonitor.cpp src/bitratemonitor.h
     src/viewport.cpp src/viewport.h
     src/viewportlayout.cpp src/viewportlayout.h
     src/viewportlayoutmodel.cpp src/viewportlayoutmodel.h

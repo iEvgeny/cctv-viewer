@@ -15,6 +15,19 @@ target_link_libraries(test-viewport-layout-model PRIVATE
 )
 add_test(NAME viewport-layout-model COMMAND test-viewport-layout-model)
 
+add_executable(test-bitrate-monitor
+    tst_bitratemonitor.cpp
+    ../src/bitratemonitor.cpp
+    ../src/bitratemonitor.h
+)
+target_include_directories(test-bitrate-monitor PRIVATE ../src)
+target_link_libraries(test-bitrate-monitor PRIVATE
+    Qt${QT_VERSION_MAJOR}::Core
+    Qt${QT_VERSION_MAJOR}::Network
+    Qt${QT_VERSION_MAJOR}::Test
+)
+add_test(NAME bitrate-monitor COMMAND test-bitrate-monitor)
+
 add_executable(test-viewport-layout
     tst_viewportlayout.cpp
     ../src/viewport.cpp

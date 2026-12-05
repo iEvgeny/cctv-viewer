@@ -88,22 +88,22 @@
     </message>
     <message>
         <location filename="../src/RootWindow.qml" line="93"/>
-        <location filename="../src/RootWindow.qml" line="204"/>
+        <location filename="../src/RootWindow.qml" line="206"/>
         <source>Error reading configuration!</source>
         <translation>Ошибка чтения конфигурации!</translation>
     </message>
     <message>
-        <location filename="../src/RootWindow.qml" line="301"/>
+        <location filename="../src/RootWindow.qml" line="303"/>
         <source>Already running!</source>
         <translation>Уже запущено!</translation>
     </message>
     <message>
-        <location filename="../src/RootWindow.qml" line="303"/>
+        <location filename="../src/RootWindow.qml" line="305"/>
         <source>The application is already running!</source>
         <translation>Приложение уже запущено!</translation>
     </message>
     <message>
-        <location filename="../src/RootWindow.qml" line="304"/>
+        <location filename="../src/RootWindow.qml" line="306"/>
         <source>Go to the first instance and allow multiple instances of the app to run in Settings.</source>
         <translation>Перейдите к первому экземпляру и разрешите запуск нескольких экземпляров приложения в настройках.</translation>
     </message>
@@ -156,32 +156,62 @@
         <translation>Включить звук, когда вьюпорт находится в полноэкранном режиме</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="82"/>
+        <location filename="../src/SettingsDialog.qml" line="84"/>
+        <source>Show stream bitrate on viewports</source>
+        <translation>Показывать битрейт потоков на плитках</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="88"/>
+        <source>Bitrate position</source>
+        <translation>Положение битрейта</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="96"/>
+        <source>Top left</source>
+        <translation>Сверху слева</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="97"/>
+        <source>Top right</source>
+        <translation>Сверху справа</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="98"/>
+        <source>Bottom left</source>
+        <translation>Снизу слева</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="99"/>
+        <source>Bottom right</source>
+        <translation>Снизу справа</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="104"/>
         <source>Default FFmpeg options</source>
         <translation>Опции FFmpeg по умолчанию</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="96"/>
+        <location filename="../src/SettingsDialog.qml" line="118"/>
         <source>Viewport layout</source>
         <translation>Макет вьюпортов</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="116"/>
+        <location filename="../src/SettingsDialog.qml" line="138"/>
         <source>Presets</source>
         <translation>Пресеты</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="129"/>
+        <location filename="../src/SettingsDialog.qml" line="151"/>
         <source>Run presets carousel with interval (sec.):</source>
         <translation>Запустить карусель пресетов с интервалом (сек.):</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="106"/>
+        <location filename="../src/SettingsDialog.qml" line="128"/>
         <source>Keep viewports outside the layout when it shrinks</source>
         <translation>Сохранять вьюпорты за пределами макета при его уменьшении</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="110"/>
+        <location filename="../src/SettingsDialog.qml" line="132"/>
         <source>Hidden viewports are restored when the layout is expanded again.
 They are kept until the application is closed.</source>
         <translation>Скрытые вьюпорты восстанавливаются при повторном расширении макета.
@@ -330,13 +360,13 @@ They are kept until the application is closed.</source>
 <context>
     <name>ViewportLayout</name>
     <message>
-        <location filename="../src/ViewportLayout.qml" line="26"/>
+        <location filename="../src/ViewportLayout.qml" line="27"/>
         <source>F</source>
         <comment>Shortcut</comment>
         <translation>А</translation>
     </message>
     <message>
-        <location filename="../src/ViewportLayout.qml" line="28"/>
+        <location filename="../src/ViewportLayout.qml" line="29"/>
         <source>M</source>
         <comment>Shortcut</comment>
         <translation>Ь</translation>

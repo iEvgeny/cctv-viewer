@@ -152,6 +152,30 @@ They are kept until the application is closed.</source>
         <source>Hide cursor in full screen mode</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Show stream bitrate on viewports</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bitrate position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bottom left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bottom right</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SideBar</name>

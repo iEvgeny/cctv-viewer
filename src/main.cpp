@@ -5,6 +5,7 @@
 
 #include "qmlavplayer.h"
 
+#include "bitratemonitor.h"
 #include "clipboard.h"
 #include "eventfilter.h"
 #include "singleapplication.h"
@@ -29,6 +30,11 @@ void registerQmlTypes()
                                                 []([[maybe_unused]] QQmlEngine *engine,
                                                    [[maybe_unused]] QJSEngine *scriptEngine) -> QObject * {
         return new SingleApplication();
+    });
+    qmlRegisterSingletonType<BitrateMonitor>("CCTV_Viewer.Utils", 1, 0, "BitrateMonitor",
+                                             []([[maybe_unused]] QQmlEngine *engine,
+                                                [[maybe_unused]] QJSEngine *scriptEngine) -> QObject * {
+        return new BitrateMonitor();
     });
 
     qmlRegisterType<QmlAVPlayer>("CCTV_Viewer.Multimedia", 1, 0, "QmlAVPlayer");
