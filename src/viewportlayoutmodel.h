@@ -14,6 +14,9 @@ class ViewportLayoutItem : public QObject
     Q_OBJECT
 
     QMLAV_PROPERTY(QString, url, setUrl, urlChanged);
+    QMLAV_PROPERTY(QString, name, setName, nameChanged);
+    QMLAV_PROPERTY(bool, showName, setShowName, showNameChanged) = true;
+    QMLAV_PROPERTY(int, nameCorner, setNameCorner, nameCornerChanged) = -1;
     QMLAV_PROPERTY(int, columnSpan, setColumnSpan, columnSpanChanged) = 1;
     QMLAV_PROPERTY(int, rowSpan, setRowSpan, rowSpanChanged) = 1;
     QMLAV_PROPERTY_DECL(double, volume, setVolume, volumeChanged) = 0.0;

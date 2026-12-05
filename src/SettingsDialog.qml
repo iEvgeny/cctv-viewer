@@ -78,6 +78,48 @@ Dialog {
                     text: qsTr("Unmute when the viewport is in full screen mode")
                 }
 
+                CheckBox {
+                    id: showCameraNamesCheckBox
+
+                    text: qsTr("Show camera names")
+                }
+
+                Label {
+                    text: qsTr("Camera name position")
+                }
+
+                ComboBox {
+                    id: cameraNameCornerComboBox
+
+                    Layout.fillWidth: true
+                    enabled: showCameraNamesCheckBox.checked
+                    model: [
+                        qsTr("Top left"),
+                        qsTr("Top right"),
+                        qsTr("Bottom left"),
+                        qsTr("Bottom right")
+                    ]
+                }
+
+                RowLayout {
+                    Layout.fillWidth: true
+
+                    Label {
+                        text: qsTr("Camera name font size")
+                    }
+
+                    SpinBox {
+                        id: cameraNameFontSizeSpinBox
+
+                        Layout.fillWidth: true
+                        enabled: showCameraNamesCheckBox.checked
+                        from: 8
+                        to: 32
+                        stepSize: 1
+                        editable: true
+                    }
+                }
+
                 Label {
                     text: qsTr("Default FFmpeg options")
                 }
@@ -171,6 +213,13 @@ Dialog {
 
         unmuteWhenFullScreenCheckBox.checked = viewportSettings.unmuteWhenFullScreen;
 
+        showCameraNamesCheckBox.checked = cameraNameSettings.showNames;
+
+        cameraNameCornerComboBox.currentIndex = Math.max(0, Math.min(3, cameraNameSettings.corner));
+
+        cameraNameFontSizeSpinBox.value = Math.max(cameraNameFontSizeSpinBox.from,
+            Math.min(cameraNameFontSizeSpinBox.to, cameraNameSettings.fontSize));
+
         keepCroppedViewportsCheckBox.checked = viewportLayoutSettings.keepCroppedViewports;
 
         carouselRunningCheckBox.checked = presetsSettings.carouselRunning;
@@ -196,6 +245,12 @@ Dialog {
         viewSettings.hideCursorWhenFullScreen = hideCursorWhenFullScreenCheckBox.checked;
 
         viewportSettings.unmuteWhenFullScreen = unmuteWhenFullScreenCheckBox.checked;
+
+        cameraNameSettings.showNames = showCameraNamesCheckBox.checked;
+
+        cameraNameSettings.corner = cameraNameCornerComboBox.currentIndex;
+
+        cameraNameSettings.fontSize = cameraNameFontSizeSpinBox.value;
 
         viewportLayoutSettings.keepCroppedViewports = keepCroppedViewportsCheckBox.checked;
 

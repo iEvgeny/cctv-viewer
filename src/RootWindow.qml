@@ -116,6 +116,18 @@ ApplicationWindow {
     }
 
     Settings {
+        id: cameraNameSettings
+
+        fileName: Context.config.fileName
+        category: "CameraNames"
+
+        property bool showNames: true
+        // 0 = top left, 1 = top right, 2 = bottom left, 3 = bottom right
+        property int corner: 0
+        property int fontSize: 11
+    }
+
+    Settings {
         id: presetsSettings
 
         fileName: Context.config.fileName

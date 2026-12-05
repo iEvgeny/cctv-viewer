@@ -152,6 +152,34 @@ They are kept until the application is closed.</source>
         <source>Hide cursor in full screen mode</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Show camera names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Camera name position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bottom left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bottom right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Camera name font size</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SideBar</name>
@@ -253,6 +281,42 @@ They are kept until the application is closed.</source>
     </message>
     <message>
         <source>It&apos;s an irreversible procedure. Be careful!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Camera name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show the camera name on this viewport</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use global setting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bottom left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bottom right</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

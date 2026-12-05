@@ -467,6 +467,67 @@ FocusScope {
                                 anchors.fill: parent
 
                                 TextField {
+                                    id: nameField
+
+                                    text: currentViewportItem ? currentViewportItem.name : ""
+                                    placeholderText: qsTr("Camera name")
+                                    selectByMouse: true
+
+                                    Layout.fillWidth: true
+
+                                    onEditingFinished: if (currentViewportItem) currentViewportItem.name = text
+                                }
+
+                                CheckBox {
+                                    id: showNameCheckBox
+
+                                    text: qsTr("Show name")
+                                    checked: currentViewportItem ? currentViewportItem.showName : false
+                                    enabled: cameraNameSettings.showNames
+
+                                    Layout.fillWidth: true
+
+                                    ToolTip.visible: hovered
+                                    ToolTip.text: qsTr("Show the camera name on this viewport")
+
+                                    onToggled: if (currentViewportItem) currentViewportItem.showName = checked
+                                }
+
+                                Label {
+                                    text: qsTr("Name position")
+                                }
+
+                                ComboBox {
+                                    id: nameCornerComboBox
+
+                                    Layout.fillWidth: true
+                                    model: [
+                                        qsTr("Use global setting"),
+                                        qsTr("Top left"),
+                                        qsTr("Top right"),
+                                        qsTr("Bottom left"),
+                                        qsTr("Bottom right")
+                                    ]
+                                    currentIndex: currentViewportItem
+                                        ? Math.max(0, Math.min(4, currentViewportItem.nameCorner + 1))
+                                        : 0
+
+                                    onActivated: if (currentViewportItem) currentViewportItem.nameCorner = index - 1
+                                }
+
+                                Connections {
+                                    target: rootSideBar
+
+                                    function onCurrentViewportItemChanged() {
+                                        nameField.text = currentViewportItem ? currentViewportItem.name : "";
+                                        showNameCheckBox.checked = currentViewportItem ? currentViewportItem.showName : false;
+                                        nameCornerComboBox.currentIndex = currentViewportItem
+                                            ? Math.max(0, Math.min(4, currentViewportItem.nameCorner + 1))
+                                            : 0;
+                                    }
+                                }
+
+                                TextField {
                                     text: currentViewportItem ? currentViewportItem.url : ""
                                     placeholderText: qsTr("Url")
                                     selectByMouse: true

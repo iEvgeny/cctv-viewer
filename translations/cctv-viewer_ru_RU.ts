@@ -88,22 +88,22 @@
     </message>
     <message>
         <location filename="../src/RootWindow.qml" line="93"/>
-        <location filename="../src/RootWindow.qml" line="204"/>
+        <location filename="../src/RootWindow.qml" line="208"/>
         <source>Error reading configuration!</source>
         <translation>Ошибка чтения конфигурации!</translation>
     </message>
     <message>
-        <location filename="../src/RootWindow.qml" line="301"/>
+        <location filename="../src/RootWindow.qml" line="305"/>
         <source>Already running!</source>
         <translation>Уже запущено!</translation>
     </message>
     <message>
-        <location filename="../src/RootWindow.qml" line="303"/>
+        <location filename="../src/RootWindow.qml" line="307"/>
         <source>The application is already running!</source>
         <translation>Приложение уже запущено!</translation>
     </message>
     <message>
-        <location filename="../src/RootWindow.qml" line="304"/>
+        <location filename="../src/RootWindow.qml" line="308"/>
         <source>Go to the first instance and allow multiple instances of the app to run in Settings.</source>
         <translation>Перейдите к первому экземпляру и разрешите запуск нескольких экземпляров приложения в настройках.</translation>
     </message>
@@ -156,32 +156,67 @@
         <translation>Включить звук, когда вьюпорт находится в полноэкранном режиме</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="82"/>
+        <location filename="../src/SettingsDialog.qml" line="84"/>
+        <source>Show camera names</source>
+        <translation>Показывать названия камер</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="88"/>
+        <source>Camera name position</source>
+        <translation>Положение названия камеры</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="97"/>
+        <source>Top left</source>
+        <translation>Сверху слева</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="98"/>
+        <source>Top right</source>
+        <translation>Сверху справа</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="99"/>
+        <source>Bottom left</source>
+        <translation>Снизу слева</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="100"/>
+        <source>Bottom right</source>
+        <translation>Снизу справа</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="108"/>
+        <source>Camera name font size</source>
+        <translation>Размер шрифта названия камеры</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="124"/>
         <source>Default FFmpeg options</source>
         <translation>Опции FFmpeg по умолчанию</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="96"/>
+        <location filename="../src/SettingsDialog.qml" line="138"/>
         <source>Viewport layout</source>
         <translation>Макет вьюпортов</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="116"/>
+        <location filename="../src/SettingsDialog.qml" line="158"/>
         <source>Presets</source>
         <translation>Пресеты</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="129"/>
+        <location filename="../src/SettingsDialog.qml" line="171"/>
         <source>Run presets carousel with interval (sec.):</source>
         <translation>Запустить карусель пресетов с интервалом (сек.):</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="106"/>
+        <location filename="../src/SettingsDialog.qml" line="148"/>
         <source>Keep viewports outside the layout when it shrinks</source>
         <translation>Сохранять вьюпорты за пределами макета при его уменьшении</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="110"/>
+        <location filename="../src/SettingsDialog.qml" line="152"/>
         <source>Hidden viewports are restored when the layout is expanded again.
 They are kept until the application is closed.</source>
         <translation>Скрытые вьюпорты восстанавливаются при повторном расширении макета.
@@ -247,17 +282,62 @@ They are kept until the application is closed.</source>
         <translation> №%1</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="471"/>
+        <location filename="../src/SideBar.qml" line="473"/>
+        <source>Camera name</source>
+        <translation>Название камеры</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="484"/>
+        <source>Show name</source>
+        <translation>Показывать название</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="491"/>
+        <source>Show the camera name on this viewport</source>
+        <translation>Показывать название камеры на этом вьюпорте</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="500"/>
+        <source>Name position</source>
+        <translation>Положение названия</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="508"/>
+        <source>Use global setting</source>
+        <translation>Как в настройках</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="509"/>
+        <source>Top left</source>
+        <translation>Сверху слева</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="510"/>
+        <source>Top right</source>
+        <translation>Сверху справа</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="511"/>
+        <source>Bottom left</source>
+        <translation>Снизу слева</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="512"/>
+        <source>Bottom right</source>
+        <translation>Снизу справа</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="536"/>
         <source>Url</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="495"/>
+        <location filename="../src/SideBar.qml" line="560"/>
         <source>FFmpeg options</source>
         <translation>Опции FFmpeg</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="581"/>
+        <location filename="../src/SideBar.qml" line="646"/>
         <source>Press and hold to enter delete mode</source>
         <translation>Нажмите и удерживайте,
 чтобы войти в режим удаления</translation>
@@ -273,48 +353,48 @@ They are kept until the application is closed.</source>
         <translation>Скопировано в буфер обмена</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="480"/>
+        <location filename="../src/SideBar.qml" line="545"/>
         <source>Mute</source>
         <translation>Отключение звука</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="533"/>
+        <location filename="../src/SideBar.qml" line="598"/>
         <source>Presets</source>
         <translation>Пресеты</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="581"/>
+        <location filename="../src/SideBar.qml" line="646"/>
         <source>Press and hold to exit delete mode</source>
         <translation>Нажмите и удерживайте,
 чтобы выйти из режима удаления</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="600"/>
+        <location filename="../src/SideBar.qml" line="665"/>
         <source>Are you sure?</source>
         <translation>Вы уверены?</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="602"/>
+        <location filename="../src/SideBar.qml" line="667"/>
         <source>Are you sure you want to delete preset #%1?</source>
         <translation>Вы уверены, что хотите удалить пресет №%1?</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="603"/>
+        <location filename="../src/SideBar.qml" line="668"/>
         <source>It&apos;s an irreversible procedure. Be careful!</source>
         <translation>Это необратимая процедура. Будьте внимательны!</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="613"/>
+        <location filename="../src/SideBar.qml" line="678"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="626"/>
+        <location filename="../src/SideBar.qml" line="691"/>
         <source>Expand</source>
         <translation>Развернуть</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="626"/>
+        <location filename="../src/SideBar.qml" line="691"/>
         <source>Collapse</source>
         <translation>Свернуть</translation>
     </message>

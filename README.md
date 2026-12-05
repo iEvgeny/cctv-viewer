@@ -50,6 +50,25 @@ The interface is available in English and Russian.
    For a wall display, enable the preset carousel in **Settings → Presets** and set the time
    between layouts.
 
+### Camera names
+
+Each viewport can have a name such as "Entrance" or "Warehouse". Enter it in the **Camera name**
+field in the sidebar. The name is drawn in a corner of the viewport and is shown in the layout,
+in full screen and in kiosk mode.
+
+The per-viewport **Show name** checkbox hides the name for that camera. The global
+**Show camera names** setting in **Settings → Viewport** is the master switch: when it is off, no
+names are shown. The global switch is enabled by default.
+
+The global **Camera name position** setting selects the default corner: top left, top right,
+bottom left or bottom right. A viewport can keep **Use global setting** or override the corner in
+its **Name position** list, for example when the default corner covers something important. The
+global **Camera name font size** setting adjusts the label size for high-resolution displays.
+
+Names and positions are stored with the preset. A viewport without a name shows no label. If a
+camera name and the stream bitrate overlay use the same corner, the two labels can overlap; choose
+different corners for them.
+
 ## Keyboard and mouse
 
 | Input | Action |
