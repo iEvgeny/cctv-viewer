@@ -176,6 +176,16 @@
         <translation>Запустить карусель пресетов с интервалом (сек.):</translation>
     </message>
     <message>
+        <location filename="../src/SettingsDialog.qml" line="169"/>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="174"/>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
         <location filename="../src/SettingsDialog.qml" line="106"/>
         <source>Keep viewports outside the layout when it shrinks</source>
         <translation>Сохранять вьюпорты за пределами макета при его уменьшении</translation>

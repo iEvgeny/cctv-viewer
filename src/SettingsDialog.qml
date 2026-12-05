@@ -7,7 +7,7 @@ import CCTV_Viewer.Utils 1.0
 Dialog {
     title: qsTr("Settings")
     modality: Qt.ApplicationModal
-    standardButtons: StandardButton.Ok | StandardButton.Cancel
+    standardButtons: StandardButton.NoButton
 
     onVisibleChanged: {
         if (visible) {
@@ -136,8 +136,6 @@ Dialog {
 
                         property int valueFactor: 1000
 
-                        enabled: carouselRunningCheckBox.checked
-
                         stepSize: 100
                         from: stepSize
                         to: 300 * stepSize
@@ -156,6 +154,25 @@ Dialog {
                         }
                     }
                 }
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.topMargin: 4
+
+            Item {
+                Layout.fillWidth: true
+            }
+
+            Button {
+                text: qsTr("Cancel")
+                onClicked: settingsDialog.reject()
+            }
+
+            Button {
+                text: qsTr("OK")
+                onClicked: settingsDialog.accept()
             }
         }
     }
