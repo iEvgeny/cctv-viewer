@@ -136,8 +136,9 @@ else()
     include_directories(${LIBAV_INCLUDE_DIRS})
 endif()
 
-find_package(QT NAMES Qt6 Qt5 COMPONENTS ${QT_LINK_DEPENDENCIES} QuickCompiler LinguistTools REQUIRED)
-find_package(Qt${QT_VERSION_MAJOR} 5.12 COMPONENTS ${QT_LINK_DEPENDENCIES} QuickCompiler LinguistTools REQUIRED)
+# QmlAV uses Qt 5 Multimedia APIs, so build with Qt 5 even when Qt 6 is installed
+find_package(Qt5 5.12 COMPONENTS ${QT_LINK_DEPENDENCIES} QuickCompiler LinguistTools REQUIRED)
+set(QT_VERSION_MAJOR 5)
 
 file(GLOB TS_FILES "${CMAKE_SOURCE_DIR}/translations/*.ts")
 
