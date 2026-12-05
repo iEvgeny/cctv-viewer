@@ -1,5 +1,18 @@
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Test)
 
+add_executable(test-config-transfer
+    tst_config.cpp
+    ../src/config.cpp
+    ../src/config.h
+)
+target_include_directories(test-config-transfer PRIVATE ../src ../src/qmlav/src)
+target_link_libraries(test-config-transfer PRIVATE
+    Qt${QT_VERSION_MAJOR}::Core
+    Qt${QT_VERSION_MAJOR}::Multimedia
+    Qt${QT_VERSION_MAJOR}::Test
+)
+add_test(NAME config-transfer COMMAND test-config-transfer)
+
 add_executable(test-viewport-layout-model
     tst_viewportlayoutmodel.cpp
     ../src/viewportlayoutmodel.cpp

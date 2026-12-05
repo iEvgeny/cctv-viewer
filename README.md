@@ -77,6 +77,16 @@ On Linux, the default settings file is `~/.config/CCTV Viewer/CCTV Viewer.conf`,
 `$XDG_CONFIG_HOME` if set. The snap uses its own configuration directory:
 `~/snap/cctv-viewer/current/.config/CCTV Viewer/CCTV Viewer.conf`.
 
+### Backup and restore
+
+Use **Settings → General → Export settings...** to save all application settings and presets to
+a JSON file. The file contains camera URLs and passwords in plain text; store it securely. On
+Linux the exported file is readable by its owner only.
+
+**Import settings...** replaces all current settings and presets. The application asks for
+confirmation, backs up the current configuration automatically, and applies the imported file
+after a restart.
+
 ## Command-line options
 
 | Option | Description |
@@ -110,7 +120,7 @@ sudo apt install build-essential cmake pkg-config git libgtest-dev \
     libva-dev libglx-dev libegl-dev libgles-dev libdrm-dev \
     qml-module-qtquick-controls qml-module-qtquick-controls2 qml-module-qtquick-layouts \
     qml-module-qtquick-window2 qml-module-qtquick-dialogs qml-module-qtqml-models2 \
-    qml-module-qtgraphicaleffects qml-module-qt-labs-settings qml-module-qtmultimedia \
+    qml-module-qtgraphicaleffects qml-module-qt-labs-settings qml-module-qt-labs-platform qml-module-qtmultimedia \
     libqt5multimedia5-plugins qtwayland5
 ```
 

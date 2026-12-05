@@ -1,5 +1,11 @@
 #include <QTranslator>
+#if defined(Q_OS_ANDROID)
 #include <QGuiApplication>
+using AppApplication = QGuiApplication;
+#else
+#include <QApplication>
+using AppApplication = QApplication;
+#endif
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
 
@@ -64,7 +70,7 @@ int main(int argc, char *argv[])
 
     registerQmlTypes();
 
-    QGuiApplication app(argc, argv);
+    AppApplication app(argc, argv);
     QQmlApplicationEngine engine;
     QTranslator translator;
     const QString locale = QLocale::system().name();

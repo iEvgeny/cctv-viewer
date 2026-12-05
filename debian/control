@@ -38,6 +38,7 @@ Depends: ${shlibs:Depends}, ${misc:Depends},
          qml-module-qtquick-window2,
          qml-module-qtquick-dialogs,
          qml-module-qt-labs-settings,
+         qml-module-qt-labs-platform,
          qml-module-qtmultimedia
 Description: CCTV Viewer - viewer and mounter video streams.
  A simple application for simultaneously viewing multiple video streams.

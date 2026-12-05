@@ -2,6 +2,8 @@ import QtQuick 2.12
 import QtQuick.Layouts 1.12
 import QtQuick.Controls 2.12
 import QtQuick.Dialogs 1.3
+import Qt.labs.platform 1.1 as Platform
+import CCTV_Viewer.Core 1.0
 import CCTV_Viewer.Utils 1.0
 
 Dialog {
@@ -38,6 +40,24 @@ Dialog {
                     id: sidebarAutoCollapseCheckBox
 
                     text: qsTr("Automatically collapse sidebar") 
+                }
+
+                RowLayout {
+                    Layout.fillWidth: true
+
+                    Button {
+                        text: qsTr("Export settings...")
+                        Layout.fillWidth: true
+
+                        onClicked: exportWarningDialog.open()
+                    }
+
+                    Button {
+                        text: qsTr("Import settings...")
+                        Layout.fillWidth: true
+
+                        onClicked: importFileDialog.open()
+                    }
                 }
             }
         }
@@ -158,6 +178,83 @@ Dialog {
                 }
             }
         }
+    }
+
+    Platform.FileDialog {
+        id: exportSettingsDialog
+
+        title: qsTr("Export settings")
+        fileMode: Platform.FileDialog.SaveFile
+        defaultSuffix: "json"
+        nameFilters: [
+            qsTr("CCTV Viewer settings (*.json)"),
+            qsTr("All files (*)")
+        ]
+
+        onAccepted: {
+            saveSettings();
+            if (!Context.config.exportSettings(file)) {
+                settingsErrorDialog.text = Context.config.lastError();
+                settingsErrorDialog.open();
+            }
+        }
+    }
+
+    AppMessageDialog {
+        id: exportWarningDialog
+
+        title: qsTr("Export settings")
+        text: qsTr("The settings file will contain camera URLs and passwords in plain text.")
+        informativeText: qsTr("Store it securely and do not share it with untrusted people.")
+
+        onAccepted: exportSettingsDialog.open()
+    }
+
+    Platform.FileDialog {
+        id: importFileDialog
+
+        title: qsTr("Import settings")
+        fileMode: Platform.FileDialog.OpenFile
+        nameFilters: [
+            qsTr("CCTV Viewer settings (*.json)"),
+            qsTr("All files (*)")
+        ]
+
+        onAccepted: importConfirmationDialog.open()
+    }
+
+    AppMessageDialog {
+        id: importConfirmationDialog
+
+        title: qsTr("Import settings")
+        text: qsTr("Replace all current settings and presets?")
+        informativeText: qsTr("The current configuration will be backed up. The imported settings are applied after the application restarts.")
+
+        onAccepted: {
+            if (!Context.config.queueImportSettings(importFileDialog.file)) {
+                settingsErrorDialog.text = Context.config.lastError();
+                settingsErrorDialog.open();
+                return;
+            }
+            restartDialog.open();
+        }
+    }
+
+    AppMessageDialog {
+        id: restartDialog
+
+        title: qsTr("Settings imported")
+        text: qsTr("Restart CCTV Viewer to apply the imported settings.")
+        informativeText: qsTr("Quit now?")
+
+        onAccepted: Qt.quit()
+    }
+
+    AppMessageDialog {
+        id: settingsErrorDialog
+
+        title: qsTr("Settings")
+        showCancel: false
     }
 
     function loadSettings() {
