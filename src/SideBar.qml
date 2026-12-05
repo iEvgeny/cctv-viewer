@@ -471,6 +471,7 @@ FocusScope {
                                 property bool syncingFields: false
 
                                 function commitEditingItem() {
+                                    commitTimer.stop();
                                     if (!editingItem) {
                                         return;
                                     }
@@ -493,6 +494,18 @@ FocusScope {
                                     item.avFormatOptions = usesDefaults ? {} : options;
                                 }
 
+                                Timer {
+                                    id: commitTimer
+
+                                    interval: 400
+                                    onTriggered: viewportLayout.commitEditingItem()
+                                }
+
+                                Component.onDestruction: {
+                                    commitTimer.stop();
+                                    commitEditingItem();
+                                }
+
                                 TextField {
                                     id: urlField
 
@@ -512,6 +525,7 @@ FocusScope {
                                         if (activeFocus && !viewportLayout.syncingFields) {
                                             viewportLayout.editingItem = currentViewportItem;
                                             viewportLayout.editingField = "url";
+                                            commitTimer.restart();
                                         }
                                     }
                                     onEditingFinished: viewportLayout.commitEditingItem()
@@ -556,6 +570,7 @@ FocusScope {
                                             if (activeFocus && !viewportLayout.syncingFields) {
                                                 viewportLayout.editingItem = currentViewportItem;
                                                 viewportLayout.editingField = "options";
+                                                commitTimer.restart();
                                             }
                                         }
                                         onEditingFinished: viewportLayout.commitEditingItem()
