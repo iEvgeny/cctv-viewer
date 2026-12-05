@@ -57,8 +57,15 @@ T.ViewportLayout {
         readonly property bool hasAudio: player.hasAudio
         readonly property bool fullScreen: T.ViewportLayout.fullScreen
         readonly property bool highlighted: root.multiSelection && T.ViewportLayout.selected
+        readonly property bool wholeLayout: root.model
+            ? model.columnSpan === root.model.size.width && model.rowSpan === root.model.size.height
+            : false
+        readonly property bool fullQuality: model.useAltUrl && model.altUrl.length > 0
+            && (fullScreen || wholeLayout)
+        readonly property bool backgroundStopped: viewportSettings.stopBackgroundStreams
+            && root.fullScreenIndex >= 0 && !fullScreen
 
-        contentZoomEnabled: fullScreen || (root.model ? root.model.size === Qt.size(1, 1) : false)
+        contentZoomEnabled: fullScreen || wholeLayout
         activeFocusOnTab: root.fullScreenIndex < 0 || fullScreen
 
         Player {
@@ -67,7 +74,8 @@ T.ViewportLayout {
             parent: viewport.contentItem
             anchors.fill: parent
             color: root.color
-            source: model.url
+            source: fullQuality ? model.altUrl : model.url
+            playing: root.visible && !backgroundStopped
             volume: (viewport.fullScreen && viewportSettings.unmuteWhenFullScreen) ? 1 : model.volume
             avOptions: model.avFormatOptions
             loops: MediaPlayer.Infinite

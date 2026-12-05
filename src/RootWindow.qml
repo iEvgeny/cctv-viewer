@@ -113,6 +113,7 @@ ApplicationWindow {
         category: "Viewport"
 
         property bool unmuteWhenFullScreen: false
+        property bool stopBackgroundStreams: true
     }
 
     Settings {

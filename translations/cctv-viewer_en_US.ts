@@ -152,6 +152,10 @@ They are kept until the application is closed.</source>
         <source>Hide cursor in full screen mode</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Stop background streams when a viewport is expanded</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SideBar</name>
@@ -193,10 +197,6 @@ They are kept until the application is closed.</source>
     </message>
     <message>
         <source> #%1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Url</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -253,6 +253,26 @@ They are kept until the application is closed.</source>
     </message>
     <message>
         <source>It&apos;s an irreversible procedure. Be careful!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Low quality URL (layout)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Full quality URL (on expand)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy the layout URL into the full quality URL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use full quality URL when viewport is expanded</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

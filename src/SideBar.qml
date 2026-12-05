@@ -468,12 +468,58 @@ FocusScope {
 
                                 TextField {
                                     text: currentViewportItem ? currentViewportItem.url : ""
-                                    placeholderText: qsTr("Url")
+                                    placeholderText: qsTr("Low quality URL (layout)")
                                     selectByMouse: true
 
                                     Layout.fillWidth: true
 
                                     onEditingFinished: if (currentViewportItem) currentViewportItem.url = text
+                                }
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+
+                                    TextField {
+                                        id: altUrlField
+
+                                        text: currentViewportItem ? currentViewportItem.altUrl : ""
+                                        placeholderText: qsTr("Full quality URL (on expand)")
+                                        selectByMouse: true
+
+                                        Layout.fillWidth: true
+
+                                        onEditingFinished: if (currentViewportItem) currentViewportItem.altUrl = text
+                                    }
+
+                                    Button {
+                                        text: "\u29C9"
+
+                                        Layout.preferredWidth: 32
+
+                                        Accessible.name: qsTr("Copy the layout URL into the full quality URL")
+                                        ToolTip.visible: hovered
+                                        ToolTip.text: Accessible.name
+
+                                        onClicked: {
+                                            if (!currentViewportItem) {
+                                                return;
+                                            }
+                                            currentViewportItem.altUrl = currentViewportItem.url;
+                                            altUrlField.forceActiveFocus();
+                                        }
+                                    }
+                                }
+
+                                CheckBox {
+                                    text: qsTr("Use full quality URL when viewport is expanded")
+                                    checked: currentViewportItem ? currentViewportItem.useAltUrl : false
+
+                                    Layout.fillWidth: true
+
+                                    ToolTip.visible: hovered
+                                    ToolTip.text: qsTr("Use full quality URL when viewport is expanded")
+
+                                    onToggled: if (currentViewportItem) currentViewportItem.useAltUrl = checked
                                 }
 
                                 Button {

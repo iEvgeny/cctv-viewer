@@ -78,6 +78,12 @@ Dialog {
                     text: qsTr("Unmute when the viewport is in full screen mode")
                 }
 
+                CheckBox {
+                    id: stopBackgroundStreamsCheckBox
+
+                    text: qsTr("Stop background streams when a viewport is expanded")
+                }
+
                 Label {
                     text: qsTr("Default FFmpeg options")
                 }
@@ -171,6 +177,8 @@ Dialog {
 
         unmuteWhenFullScreenCheckBox.checked = viewportSettings.unmuteWhenFullScreen;
 
+        stopBackgroundStreamsCheckBox.checked = viewportSettings.stopBackgroundStreams;
+
         keepCroppedViewportsCheckBox.checked = viewportLayoutSettings.keepCroppedViewports;
 
         carouselRunningCheckBox.checked = presetsSettings.carouselRunning;
@@ -196,6 +204,8 @@ Dialog {
         viewSettings.hideCursorWhenFullScreen = hideCursorWhenFullScreenCheckBox.checked;
 
         viewportSettings.unmuteWhenFullScreen = unmuteWhenFullScreenCheckBox.checked;
+
+        viewportSettings.stopBackgroundStreams = stopBackgroundStreamsCheckBox.checked;
 
         viewportLayoutSettings.keepCroppedViewports = keepCroppedViewportsCheckBox.checked;
 
