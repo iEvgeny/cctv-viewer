@@ -18,6 +18,7 @@ private slots:
     void sizeAndAspectRatioReportChanged();
     void resizeUsesTableNotifications();
     void keepRestoresViewportData();
+    void cameraNameRoundTrip();
     void discardClearsCroppedCells();
     void discardDropsPreviouslyRetainedCells();
     void resizeTakesPolicyFromQml();
@@ -123,6 +124,55 @@ void TestViewportLayoutModel::keepRestoresViewportData()
     QCOMPARE(restored->volume(), 0.5);
     QCOMPARE(restored->avFormatOptions(), options);
     QVERIFY(model.get(model.index(3, 4))->url().isEmpty());
+}
+
+void TestViewportLayoutModel::cameraNameRoundTrip()
+{
+    ViewportLayoutModel model;
+    QVERIFY(model.resize({2, 1}));
+    auto *item = model.get(0);
+    QVERIFY(item);
+    QCOMPARE(item->name(), QString());
+    QCOMPARE(item->showName(), true);
+    QCOMPARE(item->nameCorner(), -1);
+
+    item->setName(QStringLiteral("Entrance"));
+    item->setShowName(false);
+    item->setNameCorner(3);
+    QCOMPARE(item->name(), QStringLiteral("Entrance"));
+    QCOMPARE(item->showName(), false);
+    QCOMPARE(item->nameCorner(), 3);
+
+    const QVariantMap saved = model.toJSValue();
+    const QVariantList savedItems = saved.value(QStringLiteral("items")).toList();
+    const QVariantMap savedItem = savedItems.at(0).toMap();
+    QCOMPARE(savedItem.value(QStringLiteral("name")).toString(), QStringLiteral("Entrance"));
+    QCOMPARE(savedItem.value(QStringLiteral("showName")).toBool(), false);
+    QCOMPARE(savedItem.value(QStringLiteral("nameCorner")).toInt(), 3);
+
+    ViewportLayoutModel restored;
+    restored.fromJSValue(saved);
+    auto *restoredItem = restored.get(0);
+    QVERIFY(restoredItem);
+    QCOMPARE(restoredItem->name(), QStringLiteral("Entrance"));
+    QCOMPARE(restoredItem->showName(), false);
+    QCOMPARE(restoredItem->nameCorner(), 3);
+
+    ViewportLayoutModel legacy;
+    legacy.fromJSValue(QVariantMap{
+        {QStringLiteral("size"), QVariantMap{{QStringLiteral("width"), 1}, {QStringLiteral("height"), 1}}},
+        {QStringLiteral("items"), QVariantList{QVariantMap{}}}
+    });
+    auto *legacyItem = legacy.get(0);
+    QVERIFY(legacyItem);
+    QCOMPARE(legacyItem->name(), QString());
+    QCOMPARE(legacyItem->showName(), true);
+    QCOMPARE(legacyItem->nameCorner(), -1);
+
+    restoredItem->clear();
+    QCOMPARE(restoredItem->name(), QString());
+    QCOMPARE(restoredItem->showName(), true);
+    QCOMPARE(restoredItem->nameCorner(), -1);
 }
 
 void TestViewportLayoutModel::discardClearsCroppedCells()

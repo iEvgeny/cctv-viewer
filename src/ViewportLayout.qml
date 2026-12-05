@@ -79,5 +79,37 @@ T.ViewportLayout {
             border.width: (viewport.activeFocus && !Context.config.kioskMode) ? 1 : 0
             border.color: "#00dd00"
         }
+
+        Rectangle {
+            id: nameBadge
+
+            readonly property int corner: Math.max(0, Math.min(3, model.nameCorner >= 0
+                ? model.nameCorner : cameraNameSettings.corner))
+
+            x: corner % 2 === 0 ? 6 : parent.width - width - 6
+            y: corner < 2 ? 6 : parent.height - height - 6
+            width: Math.max(0, Math.min(nameText.implicitWidth + 12, viewport.width - 12))
+            height: nameText.implicitHeight + 4
+            radius: 3
+            color: "#B3000000"
+            visible: cameraNameSettings.showNames && model.showName && model.name.length > 0
+                && viewport.width > 24 && viewport.height > 16
+            z: 5
+
+            Text {
+                id: nameText
+
+                anchors.fill: parent
+                anchors.leftMargin: 6
+                anchors.rightMargin: 6
+                anchors.topMargin: 2
+                anchors.bottomMargin: 2
+                text: model.name
+                color: "white"
+                font.pointSize: Math.max(6, Math.min(48, cameraNameSettings.fontSize))
+                elide: Text.ElideRight
+                verticalAlignment: Text.AlignVCenter
+            }
+        }
     }
 }
