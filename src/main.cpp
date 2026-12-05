@@ -1,5 +1,6 @@
 #include <QTranslator>
 #include <QGuiApplication>
+#include <QPalette>
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
 
@@ -12,6 +13,32 @@
 #include "viewport.h"
 #include "viewportlayoutcollectionmodel.h"
 #include "viewportlayout.h"
+
+void applyDarkPalette()
+{
+    QPalette palette;
+    palette.setColor(QPalette::Window, QColor(QStringLiteral("#2b2e32")));
+    palette.setColor(QPalette::WindowText, QColor(QStringLiteral("#f2f2f2")));
+    palette.setColor(QPalette::Base, QColor(QStringLiteral("#202225")));
+    palette.setColor(QPalette::AlternateBase, QColor(QStringLiteral("#2b2e32")));
+    palette.setColor(QPalette::Text, QColor(QStringLiteral("#f2f2f2")));
+    palette.setColor(QPalette::Button, QColor(QStringLiteral("#45484b")));
+    palette.setColor(QPalette::ButtonText, QColor(QStringLiteral("#f5f5f5")));
+    palette.setColor(QPalette::BrightText, QColor(QStringLiteral("#ff6b6b")));
+    palette.setColor(QPalette::Highlight, QColor(QStringLiteral("#2d7ff9")));
+    palette.setColor(QPalette::HighlightedText, QColor(QStringLiteral("#ffffff")));
+    palette.setColor(QPalette::Light, QColor(QStringLiteral("#4a4d51")));
+    palette.setColor(QPalette::Midlight, QColor(QStringLiteral("#5a5d61")));
+    palette.setColor(QPalette::Mid, QColor(QStringLiteral("#666a6f")));
+    palette.setColor(QPalette::Dark, QColor(QStringLiteral("#1e1f22")));
+    palette.setColor(QPalette::Shadow, QColor(QStringLiteral("#151618")));
+    palette.setColor(QPalette::ToolTipBase, QColor(QStringLiteral("#ffffff")));
+    palette.setColor(QPalette::ToolTipText, QColor(QStringLiteral("#000000")));
+    palette.setColor(QPalette::Disabled, QPalette::WindowText, QColor(QStringLiteral("#8a8f94")));
+    palette.setColor(QPalette::Disabled, QPalette::Text, QColor(QStringLiteral("#8a8f94")));
+    palette.setColor(QPalette::Disabled, QPalette::ButtonText, QColor(QStringLiteral("#8a8f94")));
+    QGuiApplication::setPalette(palette);
+}
 
 void registerQmlTypes()
 {
@@ -65,6 +92,7 @@ int main(int argc, char *argv[])
     registerQmlTypes();
 
     QGuiApplication app(argc, argv);
+    applyDarkPalette();
     QQmlApplicationEngine engine;
     QTranslator translator;
     const QString locale = QLocale::system().name();
