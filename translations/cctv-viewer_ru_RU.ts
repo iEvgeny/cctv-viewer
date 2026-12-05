@@ -37,37 +37,37 @@
 <context>
     <name>Player</name>
     <message>
-        <location filename="../src/Player.qml" line="94"/>
+        <location filename="../src/Player.qml" line="98"/>
         <source>No media</source>
         <translation>Нет источника</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="97"/>
+        <location filename="../src/Player.qml" line="101"/>
         <source>Loading...</source>
         <translation>Загрузка...</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="100"/>
+        <location filename="../src/Player.qml" line="104"/>
         <source>Loaded</source>
         <translation>Загружено</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="105"/>
+        <location filename="../src/Player.qml" line="109"/>
         <source>Stalled</source>
         <translation>Застопорено</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="110"/>
+        <location filename="../src/Player.qml" line="114"/>
         <source>End of media</source>
         <translation>Конец источника</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="113"/>
+        <location filename="../src/Player.qml" line="117"/>
         <source>Error!</source>
         <translation>Ошибка!</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="121"/>
+        <location filename="../src/Player.qml" line="125"/>
         <source>Buffering %1%</source>
         <translation>Буферизация %1%</translation>
     </message>

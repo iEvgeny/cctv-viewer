@@ -16,14 +16,18 @@ FocusScope {
     property alias source: qmlAvPlayer.source
     property alias muted: qmlAvPlayer.muted
     property alias volume: qmlAvPlayer.volume
+    readonly property alias status: qmlAvPlayer.status
+    readonly property alias hasVideo: qmlAvPlayer.hasVideo
     readonly property alias hasAudio: qmlAvPlayer.hasAudio
 
-    onVisibleChanged: updatePlayback()
+    // Loading follows playing, not visible: a viewport keeps a second player
+    // hidden while it preloads, so the swap has a picture to show immediately.
+    // Callers bind playing to visibility when they do not want that.
     onPlayingChanged: updatePlayback()
     Component.onCompleted: updatePlayback()
 
     function updatePlayback() {
-        if (visible && playing) {
+        if (playing) {
             if (!timer.running) {
                 timer.start();
             }
@@ -40,7 +44,7 @@ FocusScope {
         interval: 50
 
         onTriggered: {
-            if (root.visible && root.playing) {
+            if (root.playing) {
                 qmlAvPlayer.autoPlay = true;
             }
         }

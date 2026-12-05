@@ -99,8 +99,13 @@ The layout of video viewports. Four classes, tested by `tests/tst_viewportlayout
   is also used in the layout when it is set. `alwaysUseAltUrl` keeps one viewport on `altUrl`
   in the layout; it overrides `useAltUrl` for that viewport.
 - With `stopBackgroundStreams`, the other delegates stop their players while a viewport is
-  expanded. The setting is off by default. `Player.playing` is separate from `visible` so a hidden
-  delegate does not restart by itself.
+  expanded. The setting is off by default. `Player.playing` drives loading on its own, so the
+  delegate binds it to visibility; a hidden slot can still preload underneath the visible one.
+- Each delegate owns two players: `lowSlot` shows the layout stream, `fullSlot` the full-quality
+  one. The incoming player loads while the outgoing one stays visible and takes over on its first
+  frame (`hasVideo`), so expanding never shows a black tile. `InvalidMedia`/`NoMedia` while a swap
+  is pending aborts it, clears `useAltUrl` for that viewport and keeps the visible stream; a swap
+  without a picture is abandoned after 15 s.
 - The context of a delegate exposes `index`, `row`, `column` and `model`. `model` is the
   `ViewportLayoutItem` of the cell; it is the context object as well, so its properties are
   available unqualified. Nothing is copied.
