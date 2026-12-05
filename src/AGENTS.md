@@ -12,7 +12,9 @@ The layout of video viewports. Four classes, tested by `tests/tst_viewportlayout
 
 ## Who is responsible for what
 
-- **The item** holds whatever it is given and normalizes nothing.
+- **The item** holds whatever it is given and normalizes nothing. `url` is the stream shown in
+  the layout, `altUrl` is the optional full quality stream, and `useAltUrl` controls whether it
+  is used when the viewport is expanded.
 - **The model** stores the state, normalizes the spans and offers the operations on them.
 - **The layout** owns everything that is not persisted: selection, the current viewport, full
   screen, focus, delegates and pixel geometry. It trusts the model blindly and only asserts
@@ -92,6 +94,19 @@ The layout of video viewports. Four classes, tested by `tests/tst_viewportlayout
 
 - One delegate `Item` per viewport; a covered cell has none. The layout controls the geometry and
   the z of a delegate. `m_tiles` are row-major slots for the last synchronized size.
+- The delegate plays `url` in the layout when `useLowQualityStreamInLayout` is on, and uses
+  `altUrl` when it is expanded or fills the whole layout. With the layout setting off, `altUrl`
+  is also used in the layout when it is set. `alwaysUseAltUrl` keeps one viewport on `altUrl`
+  in the layout; it overrides `useAltUrl` for that viewport.
+- With `stopBackgroundStreams`, the other delegates stop their players while a viewport is
+  expanded. The setting is off by default. `Player.playing` drives loading on its own, so the
+  delegate binds it to visibility; a hidden slot can still preload underneath the visible one.
+- Each delegate owns two players: `lowSlot` shows the layout stream, `fullSlot` the full-quality
+  one. The incoming player loads while the outgoing one stays visible and takes over on its first
+  frame (`hasVideo`), so expanding never shows a black tile. `InvalidMedia`/`NoMedia` while a swap
+  is pending aborts it, clears `useAltUrl` and `alwaysUseAltUrl` for that viewport and keeps the
+  visible stream; `fullFailed` keeps `wholeLayout` viewports on the layout stream until the user
+  retries. A swap without a picture is abandoned after 15 s.
 - The context of a delegate exposes `index`, `row`, `column` and `model`. `model` is the
   `ViewportLayoutItem` of the cell; it is the context object as well, so its properties are
   available unqualified. Nothing is copied.

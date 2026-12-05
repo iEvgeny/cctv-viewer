@@ -37,37 +37,37 @@
 <context>
     <name>Player</name>
     <message>
-        <location filename="../src/Player.qml" line="93"/>
+        <location filename="../src/Player.qml" line="98"/>
         <source>No media</source>
         <translation>Нет источника</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="96"/>
+        <location filename="../src/Player.qml" line="101"/>
         <source>Loading...</source>
         <translation>Загрузка...</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="99"/>
+        <location filename="../src/Player.qml" line="104"/>
         <source>Loaded</source>
         <translation>Загружено</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="104"/>
+        <location filename="../src/Player.qml" line="109"/>
         <source>Stalled</source>
         <translation>Застопорено</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="109"/>
+        <location filename="../src/Player.qml" line="114"/>
         <source>End of media</source>
         <translation>Конец источника</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="112"/>
+        <location filename="../src/Player.qml" line="117"/>
         <source>Error!</source>
         <translation>Ошибка!</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="120"/>
+        <location filename="../src/Player.qml" line="125"/>
         <source>Buffering %1%</source>
         <translation>Буферизация %1%</translation>
     </message>
@@ -88,22 +88,22 @@
     </message>
     <message>
         <location filename="../src/RootWindow.qml" line="93"/>
-        <location filename="../src/RootWindow.qml" line="204"/>
+        <location filename="../src/RootWindow.qml" line="206"/>
         <source>Error reading configuration!</source>
         <translation>Ошибка чтения конфигурации!</translation>
     </message>
     <message>
-        <location filename="../src/RootWindow.qml" line="301"/>
+        <location filename="../src/RootWindow.qml" line="303"/>
         <source>Already running!</source>
         <translation>Уже запущено!</translation>
     </message>
     <message>
-        <location filename="../src/RootWindow.qml" line="303"/>
+        <location filename="../src/RootWindow.qml" line="305"/>
         <source>The application is already running!</source>
         <translation>Приложение уже запущено!</translation>
     </message>
     <message>
-        <location filename="../src/RootWindow.qml" line="304"/>
+        <location filename="../src/RootWindow.qml" line="306"/>
         <source>Go to the first instance and allow multiple instances of the app to run in Settings.</source>
         <translation>Перейдите к первому экземпляру и разрешите запуск нескольких экземпляров приложения в настройках.</translation>
     </message>
@@ -156,32 +156,42 @@
         <translation>Включить звук, когда вьюпорт находится в полноэкранном режиме</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="82"/>
+        <location filename="../src/SettingsDialog.qml" line="94"/>
         <source>Default FFmpeg options</source>
         <translation>Опции FFmpeg по умолчанию</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="96"/>
+        <location filename="../src/SettingsDialog.qml" line="108"/>
         <source>Viewport layout</source>
         <translation>Макет вьюпортов</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="116"/>
+        <location filename="../src/SettingsDialog.qml" line="128"/>
         <source>Presets</source>
         <translation>Пресеты</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="129"/>
+        <location filename="../src/SettingsDialog.qml" line="141"/>
         <source>Run presets carousel with interval (sec.):</source>
         <translation>Запустить карусель пресетов с интервалом (сек.):</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="106"/>
+        <location filename="../src/SettingsDialog.qml" line="118"/>
         <source>Keep viewports outside the layout when it shrinks</source>
         <translation>Сохранять вьюпорты за пределами макета при его уменьшении</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="110"/>
+        <location filename="../src/SettingsDialog.qml" line="84"/>
+        <source>Use low-quality stream in the layout</source>
+        <translation>Использовать субпоток в макете</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="90"/>
+        <source>Stop other camera streams while a viewport is expanded</source>
+        <translation>Останавливать потоки остальных камер при развороте одной</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="122"/>
         <source>Hidden viewports are restored when the layout is expanded again.
 They are kept until the application is closed.</source>
         <translation>Скрытые вьюпорты восстанавливаются при повторном расширении макета.
@@ -247,17 +257,12 @@ They are kept until the application is closed.</source>
         <translation> №%1</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="471"/>
-        <source>Url</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/SideBar.qml" line="495"/>
+        <location filename="../src/SideBar.qml" line="554"/>
         <source>FFmpeg options</source>
         <translation>Опции FFmpeg</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="581"/>
+        <location filename="../src/SideBar.qml" line="640"/>
         <source>Press and hold to enter delete mode</source>
         <translation>Нажмите и удерживайте,
 чтобы войти в режим удаления</translation>
@@ -273,48 +278,79 @@ They are kept until the application is closed.</source>
         <translation>Скопировано в буфер обмена</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="480"/>
+        <location filename="../src/SideBar.qml" line="471"/>
+        <source>Low quality URL (layout)</source>
+        <translation>URL низкого качества (для макета)</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="486"/>
+        <source>Full quality URL (on expand)</source>
+        <translation>URL полного качества (при развороте)</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="499"/>
+        <source>Copy the layout URL into the full quality URL</source>
+        <translation>Скопировать URL макета в URL полного качества</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="515"/>
+        <location filename="../src/SideBar.qml" line="521"/>
+        <source>Use full quality URL when viewport is expanded</source>
+        <translation>Использовать URL полного качества при разворачивании окна просмотра</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="527"/>
+        <source>Always play the full-quality stream</source>
+        <translation>Всегда воспроизводить полный поток</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="533"/>
+        <source>Always play the full-quality stream, even in the layout</source>
+        <translation>Всегда воспроизводить полный поток, даже в макете</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="539"/>
         <source>Mute</source>
         <translation>Отключение звука</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="533"/>
+        <location filename="../src/SideBar.qml" line="592"/>
         <source>Presets</source>
         <translation>Пресеты</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="581"/>
+        <location filename="../src/SideBar.qml" line="640"/>
         <source>Press and hold to exit delete mode</source>
         <translation>Нажмите и удерживайте,
 чтобы выйти из режима удаления</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="600"/>
+        <location filename="../src/SideBar.qml" line="659"/>
         <source>Are you sure?</source>
         <translation>Вы уверены?</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="602"/>
+        <location filename="../src/SideBar.qml" line="661"/>
         <source>Are you sure you want to delete preset #%1?</source>
         <translation>Вы уверены, что хотите удалить пресет №%1?</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="603"/>
+        <location filename="../src/SideBar.qml" line="662"/>
         <source>It&apos;s an irreversible procedure. Be careful!</source>
         <translation>Это необратимая процедура. Будьте внимательны!</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="613"/>
+        <location filename="../src/SideBar.qml" line="672"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="626"/>
+        <location filename="../src/SideBar.qml" line="685"/>
         <source>Expand</source>
         <translation>Развернуть</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="626"/>
+        <location filename="../src/SideBar.qml" line="685"/>
         <source>Collapse</source>
         <translation>Свернуть</translation>
     </message>
@@ -330,13 +366,13 @@ They are kept until the application is closed.</source>
 <context>
     <name>ViewportLayout</name>
     <message>
-        <location filename="../src/ViewportLayout.qml" line="26"/>
+        <location filename="../src/ViewportLayout.qml" line="27"/>
         <source>F</source>
         <comment>Shortcut</comment>
         <translation>А</translation>
     </message>
     <message>
-        <location filename="../src/ViewportLayout.qml" line="28"/>
+        <location filename="../src/ViewportLayout.qml" line="29"/>
         <source>M</source>
         <comment>Shortcut</comment>
         <translation>Ь</translation>
