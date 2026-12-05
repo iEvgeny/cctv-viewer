@@ -466,7 +466,64 @@ FocusScope {
                                 enabled: rootSideBar.currentViewportIndex >= 0
                                 anchors.fill: parent
 
+                                function extractCredentials() {
+                                    if (!currentViewportItem) {
+                                        return;
+                                    }
+
+                                    const fields = [
+                                        {
+                                            get: function() { return urlField.text; },
+                                            set: function(value) {
+                                                urlField.text = value;
+                                                currentViewportItem.url = value;
+                                            }
+                                        }
+                                    ];
+                                    const found = [];
+                                    for (let i = 0; i < fields.length; ++i) {
+                                        const info = currentViewportItem.splitCredentials(fields[i].get());
+                                        if (info.found) {
+                                            found.push({ info: info, field: fields[i] });
+                                        }
+                                    }
+
+                                    if (found.length === 0) {
+                                        credentialsMessage.text = qsTr("No login or password found in the URL.");
+                                        credentialsMessage.open();
+                                        return;
+                                    }
+
+                                    const first = found[0].info;
+                                    for (let i = 1; i < found.length; ++i) {
+                                        if (found[i].info.username !== first.username
+                                                || found[i].info.password !== first.password) {
+                                            credentialsMessage.text = qsTr("The URLs contain different login/password pairs. Keep them in the URLs or make them the same.");
+                                            credentialsMessage.open();
+                                            return;
+                                        }
+                                    }
+
+                                    currentViewportItem.username = first.username;
+                                    currentViewportItem.password = first.password;
+                                    usernameField.text = first.username;
+                                    passwordField.text = first.password;
+                                    for (let i = 0; i < found.length; ++i) {
+                                        found[i].field.set(found[i].info.url);
+                                    }
+                                }
+
+                                MessageDialog {
+                                    id: credentialsMessage
+
+                                    title: qsTr("Camera credentials")
+                                    icon: StandardIcon.Information
+                                    standardButtons: MessageDialog.Ok
+                                }
+
                                 TextField {
+                                    id: urlField
+
                                     text: currentViewportItem ? currentViewportItem.url : ""
                                     placeholderText: qsTr("Url")
                                     selectByMouse: true
@@ -474,6 +531,57 @@ FocusScope {
                                     Layout.fillWidth: true
 
                                     onEditingFinished: if (currentViewportItem) currentViewportItem.url = text
+                                }
+
+                                Text {
+                                    text: qsTr("Camera login and password")
+                                    color: "white"
+                                    font.pointSize: rootWindow.font.pointSize * 1.05
+                                }
+
+                                TextField {
+                                    id: usernameField
+
+                                    text: currentViewportItem ? currentViewportItem.username : ""
+                                    placeholderText: qsTr("Login")
+                                    selectByMouse: true
+
+                                    Layout.fillWidth: true
+
+                                    onEditingFinished: if (currentViewportItem) currentViewportItem.username = text
+                                }
+
+                                TextField {
+                                    id: passwordField
+
+                                    text: currentViewportItem ? currentViewportItem.password : ""
+                                    placeholderText: qsTr("Password")
+                                    selectByMouse: true
+                                    echoMode: TextInput.Password
+                                    inputMethodHints: Qt.ImhHiddenText | Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
+
+                                    Layout.fillWidth: true
+
+                                    onEditingFinished: if (currentViewportItem) currentViewportItem.password = text
+                                }
+
+                                Button {
+                                    text: qsTr("Extract login and password")
+                                    Layout.fillWidth: true
+
+                                    ToolTip.visible: hovered
+                                    ToolTip.text: qsTr("Move the login and password from the URL into the fields above")
+
+                                    onClicked: viewportLayout.extractCredentials()
+                                }
+
+                                Connections {
+                                    target: rootSideBar
+
+                                    function onCurrentViewportItemChanged() {
+                                        usernameField.text = currentViewportItem ? currentViewportItem.username : "";
+                                        passwordField.text = currentViewportItem ? currentViewportItem.password : "";
+                                    }
                                 }
 
                                 Button {

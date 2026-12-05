@@ -255,6 +255,38 @@ They are kept until the application is closed.</source>
         <source>It&apos;s an irreversible procedure. Be careful!</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>No login or password found in the URL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The URLs contain different login/password pairs. Keep them in the URLs or make them the same.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Camera credentials</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Camera login and password</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extract login and password</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Move the login and password from the URL into the fields above</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SideBarItem</name>

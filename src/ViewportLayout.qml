@@ -67,7 +67,7 @@ T.ViewportLayout {
             parent: viewport.contentItem
             anchors.fill: parent
             color: root.color
-            source: model.url
+            source: model.connectionUrl(model.url)
             volume: (viewport.fullScreen && viewportSettings.unmuteWhenFullScreen) ? 1 : model.volume
             avOptions: model.avFormatOptions
             loops: MediaPlayer.Infinite

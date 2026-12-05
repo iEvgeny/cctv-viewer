@@ -247,17 +247,57 @@ They are kept until the application is closed.</source>
         <translation> №%1</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="471"/>
+        <location filename="../src/SideBar.qml" line="492"/>
+        <source>No login or password found in the URL.</source>
+        <translation>В URL не найден логин или пароль.</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="501"/>
+        <source>The URLs contain different login/password pairs. Keep them in the URLs or make them the same.</source>
+        <translation>В URL разные логины/пароли. Оставьте их в адресах или приведите к одному виду.</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="519"/>
+        <source>Camera credentials</source>
+        <translation>Учётные данные камеры</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="528"/>
         <source>Url</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="495"/>
+        <location filename="../src/SideBar.qml" line="537"/>
+        <source>Camera login and password</source>
+        <translation>Логин и пароль камеры</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="546"/>
+        <source>Login</source>
+        <translation>Логин</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="558"/>
+        <source>Password</source>
+        <translation>Пароль</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="569"/>
+        <source>Extract login and password</source>
+        <translation>Вынести логин и пароль</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="573"/>
+        <source>Move the login and password from the URL into the fields above</source>
+        <translation>Перенести логин и пароль из URL в поля выше</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="603"/>
         <source>FFmpeg options</source>
         <translation>Опции FFmpeg</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="581"/>
+        <location filename="../src/SideBar.qml" line="689"/>
         <source>Press and hold to enter delete mode</source>
         <translation>Нажмите и удерживайте,
 чтобы войти в режим удаления</translation>
@@ -273,48 +313,48 @@ They are kept until the application is closed.</source>
         <translation>Скопировано в буфер обмена</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="480"/>
+        <location filename="../src/SideBar.qml" line="588"/>
         <source>Mute</source>
         <translation>Отключение звука</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="533"/>
+        <location filename="../src/SideBar.qml" line="641"/>
         <source>Presets</source>
         <translation>Пресеты</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="581"/>
+        <location filename="../src/SideBar.qml" line="689"/>
         <source>Press and hold to exit delete mode</source>
         <translation>Нажмите и удерживайте,
 чтобы выйти из режима удаления</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="600"/>
+        <location filename="../src/SideBar.qml" line="708"/>
         <source>Are you sure?</source>
         <translation>Вы уверены?</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="602"/>
+        <location filename="../src/SideBar.qml" line="710"/>
         <source>Are you sure you want to delete preset #%1?</source>
         <translation>Вы уверены, что хотите удалить пресет №%1?</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="603"/>
+        <location filename="../src/SideBar.qml" line="711"/>
         <source>It&apos;s an irreversible procedure. Be careful!</source>
         <translation>Это необратимая процедура. Будьте внимательны!</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="613"/>
+        <location filename="../src/SideBar.qml" line="721"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="626"/>
+        <location filename="../src/SideBar.qml" line="734"/>
         <source>Expand</source>
         <translation>Развернуть</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="626"/>
+        <location filename="../src/SideBar.qml" line="734"/>
         <source>Collapse</source>
         <translation>Свернуть</translation>
     </message>

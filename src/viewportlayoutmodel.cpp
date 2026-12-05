@@ -7,6 +7,7 @@
 #include <QMetaMethod>
 #include <QMetaProperty>
 #include <QScopedValueRollback>
+#include <QUrl>
 
 namespace {
 
@@ -63,6 +64,59 @@ void ViewportLayoutItem::clear()
             property.write(this, property.read(&defaults));
         }
     }
+}
+
+QVariantMap ViewportLayoutItem::splitCredentials(const QString &url) const
+{
+    QVariantMap result{
+        {QStringLiteral("url"), url},
+        {QStringLiteral("username"), QString()},
+        {QStringLiteral("password"), QString()},
+        {QStringLiteral("found"), false}
+    };
+
+    const QUrl parsed(url);
+    if (!parsed.isValid() || parsed.scheme().isEmpty() || parsed.host().isEmpty()) {
+        return result;
+    }
+
+    const QString username = parsed.userName();
+    const QString password = parsed.password();
+    if (username.isEmpty() && password.isEmpty()) {
+        return result;
+    }
+
+    QUrl sanitized(parsed);
+    sanitized.setUserName(QString());
+    sanitized.setPassword(QString());
+
+    result.insert(QStringLiteral("url"), sanitized.toString(QUrl::FullyEncoded));
+    result.insert(QStringLiteral("username"), username);
+    result.insert(QStringLiteral("password"), password);
+    result.insert(QStringLiteral("found"), true);
+    return result;
+}
+
+QString ViewportLayoutItem::connectionUrl(const QString &url) const
+{
+    const QUrl parsed(url);
+    if (!parsed.isValid() || parsed.scheme().isEmpty() || parsed.host().isEmpty()) {
+        return url;
+    }
+
+    // A URL with its own credentials keeps working as before.
+    if (!parsed.userName().isEmpty() || !parsed.password().isEmpty()) {
+        return url;
+    }
+
+    if (m_username.isEmpty()) {
+        return url;
+    }
+
+    QUrl withCredentials(parsed);
+    withCredentials.setUserName(m_username);
+    withCredentials.setPassword(m_password);
+    return withCredentials.toString(QUrl::FullyEncoded);
 }
 
 ViewportLayoutModel::ViewportLayoutModel(QObject *parent)
