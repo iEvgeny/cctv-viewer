@@ -37,37 +37,47 @@
 <context>
     <name>Player</name>
     <message>
-        <location filename="../src/Player.qml" line="93"/>
+        <location filename="../src/Player.qml" line="43"/>
+        <source>Reconnecting...</source>
+        <translation>Переподключение...</translation>
+    </message>
+    <message>
+        <location filename="../src/Player.qml" line="48"/>
+        <source>Stream stalled for %1 ms; reconnect attempt %2</source>
+        <translation>Поток не отдавал кадры %1 мс; попытка переподключения %2</translation>
+    </message>
+    <message>
+        <location filename="../src/Player.qml" line="181"/>
         <source>No media</source>
         <translation>Нет источника</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="96"/>
+        <location filename="../src/Player.qml" line="184"/>
         <source>Loading...</source>
         <translation>Загрузка...</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="99"/>
+        <location filename="../src/Player.qml" line="187"/>
         <source>Loaded</source>
         <translation>Загружено</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="104"/>
+        <location filename="../src/Player.qml" line="192"/>
         <source>Stalled</source>
         <translation>Застопорено</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="109"/>
+        <location filename="../src/Player.qml" line="197"/>
         <source>End of media</source>
         <translation>Конец источника</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="112"/>
+        <location filename="../src/Player.qml" line="200"/>
         <source>Error!</source>
         <translation>Ошибка!</translation>
     </message>
     <message>
-        <location filename="../src/Player.qml" line="120"/>
+        <location filename="../src/Player.qml" line="208"/>
         <source>Buffering %1%</source>
         <translation>Буферизация %1%</translation>
     </message>
