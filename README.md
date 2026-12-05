@@ -50,6 +50,29 @@ The interface is available in English and Russian.
    For a wall display, enable the preset carousel in **Settings → Presets** and set the time
    between layouts.
 
+### Low quality and full quality streams
+
+A viewport can store two URLs:
+
+- **Low quality URL** — shown in the layout. Cameras usually provide it as a separate substream
+  with a lower resolution and bitrate.
+- **Full quality URL** — opened when the viewport is expanded with a double-click, `F`, or
+  `Ctrl`+wheel. It is optional; without it the low quality URL is used everywhere.
+
+The **Use full quality URL when viewport is expanded** checkbox disables the switch per viewport.
+A viewport that fills the whole layout uses the full quality URL without entering full screen.
+The **Always play the full-quality stream** checkbox keeps one camera on its full quality URL
+even in the layout; this is useful for a large merged viewport that holds a single camera.
+The global **Use low-quality stream in the layout** setting in **Settings → Viewport** makes the
+layout use the full quality URL when it is available; it is enabled by default.
+
+By default, other viewports keep their streams while a viewport is expanded. Enable
+**Settings → Viewport → Stop other camera streams while a viewport is expanded** to close their
+RTSP sessions and stop decoding. This reduces network and decoding load, but the background
+pictures will reload when the expanded viewport is restored. With RTSP over UDP the camera may
+keep sending packets for a while after the session is closed; use the `rtsp_transport=tcp`
+FFmpeg option when deterministic teardown matters.
+
 ## Keyboard and mouse
 
 | Input | Action |

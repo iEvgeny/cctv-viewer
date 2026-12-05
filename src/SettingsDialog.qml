@@ -78,6 +78,18 @@ Dialog {
                     text: qsTr("Unmute when the viewport is in full screen mode")
                 }
 
+                CheckBox {
+                    id: useLowQualityStreamInLayoutCheckBox
+
+                    text: qsTr("Use low-quality stream in the layout")
+                }
+
+                CheckBox {
+                    id: stopBackgroundStreamsCheckBox
+
+                    text: qsTr("Stop other camera streams while a viewport is expanded")
+                }
+
                 Label {
                     text: qsTr("Default FFmpeg options")
                 }
@@ -171,6 +183,10 @@ Dialog {
 
         unmuteWhenFullScreenCheckBox.checked = viewportSettings.unmuteWhenFullScreen;
 
+        useLowQualityStreamInLayoutCheckBox.checked = viewportSettings.useLowQualityStreamInLayout;
+
+        stopBackgroundStreamsCheckBox.checked = viewportSettings.stopBackgroundStreams;
+
         keepCroppedViewportsCheckBox.checked = viewportLayoutSettings.keepCroppedViewports;
 
         carouselRunningCheckBox.checked = presetsSettings.carouselRunning;
@@ -196,6 +212,10 @@ Dialog {
         viewSettings.hideCursorWhenFullScreen = hideCursorWhenFullScreenCheckBox.checked;
 
         viewportSettings.unmuteWhenFullScreen = unmuteWhenFullScreenCheckBox.checked;
+
+        viewportSettings.useLowQualityStreamInLayout = useLowQualityStreamInLayoutCheckBox.checked;
+
+        viewportSettings.stopBackgroundStreams = stopBackgroundStreamsCheckBox.checked;
 
         viewportLayoutSettings.keepCroppedViewports = keepCroppedViewportsCheckBox.checked;
 

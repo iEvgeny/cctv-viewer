@@ -18,6 +18,7 @@ private slots:
     void sizeAndAspectRatioReportChanged();
     void resizeUsesTableNotifications();
     void keepRestoresViewportData();
+    void altUrlAndUseAltUrlArePersisted();
     void discardClearsCroppedCells();
     void discardDropsPreviouslyRetainedCells();
     void resizeTakesPolicyFromQml();
@@ -123,6 +124,37 @@ void TestViewportLayoutModel::keepRestoresViewportData()
     QCOMPARE(restored->volume(), 0.5);
     QCOMPARE(restored->avFormatOptions(), options);
     QVERIFY(model.get(model.index(3, 4))->url().isEmpty());
+}
+
+void TestViewportLayoutModel::altUrlAndUseAltUrlArePersisted()
+{
+    ViewportLayoutModel model;
+    QVERIFY(model.resize({2, 2}));
+    auto *item = model.get(0);
+    QCOMPARE(item->altUrl(), QString());
+    QCOMPARE(item->useAltUrl(), true);
+    QCOMPARE(item->alwaysUseAltUrl(), false);
+
+    item->setAltUrl(QStringLiteral("rtsp://full"));
+    item->setUseAltUrl(false);
+    item->setAlwaysUseAltUrl(true);
+
+    const QVariantMap saved = model.toJSValue();
+    const QVariantMap savedItem = saved.value(QStringLiteral("items")).toList().first().toMap();
+    QCOMPARE(savedItem.value(QStringLiteral("altUrl")).toString(), QStringLiteral("rtsp://full"));
+    QCOMPARE(savedItem.value(QStringLiteral("useAltUrl")).toBool(), false);
+    QCOMPARE(savedItem.value(QStringLiteral("alwaysUseAltUrl")).toBool(), true);
+
+    ViewportLayoutModel restored;
+    restored.fromJSValue(saved);
+    QCOMPARE(restored.get(0)->altUrl(), QStringLiteral("rtsp://full"));
+    QCOMPARE(restored.get(0)->useAltUrl(), false);
+    QCOMPARE(restored.get(0)->alwaysUseAltUrl(), true);
+
+    restored.get(0)->clear();
+    QCOMPARE(restored.get(0)->altUrl(), QString());
+    QCOMPARE(restored.get(0)->useAltUrl(), true);
+    QCOMPARE(restored.get(0)->alwaysUseAltUrl(), false);
 }
 
 void TestViewportLayoutModel::discardClearsCroppedCells()
