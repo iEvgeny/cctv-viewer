@@ -78,6 +78,16 @@ Dialog {
                     text: qsTr("Unmute when the viewport is in full screen mode")
                 }
 
+                Button {
+                    text: qsTr("Extract all camera logins and passwords")
+                    Layout.fillWidth: true
+
+                    ToolTip.visible: hovered
+                    ToolTip.text: qsTr("Move credentials from all camera URLs into the per-camera fields")
+
+                    onClicked: extractAllCredentialsDialog.open()
+                }
+
                 Label {
                     text: qsTr("Default FFmpeg options")
                 }
@@ -158,6 +168,87 @@ Dialog {
                 }
             }
         }
+    }
+
+    MessageDialog {
+        id: extractAllCredentialsDialog
+
+        title: qsTr("Camera credentials")
+        icon: StandardIcon.Warning
+        text: qsTr("Extract login and password from all camera URLs?")
+        informativeText: qsTr("All presets will be modified. Viewports with different credentials in their URLs are skipped.")
+        standardButtons: MessageDialog.Ok | MessageDialog.Cancel
+
+        onAccepted: {
+            const result = extractAllCredentials();
+            if (result.extracted === 0 && result.skipped === 0) {
+                extractAllCredentialsResult.text = qsTr("No login or password found in camera URLs.");
+            } else {
+                extractAllCredentialsResult.text = qsTr("Extracted from %1 viewport(s); skipped %2.")
+                    .arg(result.extracted)
+                    .arg(result.skipped);
+            }
+            extractAllCredentialsResult.open();
+        }
+    }
+
+    MessageDialog {
+        id: extractAllCredentialsResult
+
+        title: qsTr("Camera credentials")
+        standardButtons: MessageDialog.Ok
+    }
+
+    function extractAllCredentials() {
+        let extracted = 0;
+        let skipped = 0;
+
+        for (let presetIndex = 0; presetIndex < layoutCollectionModel.count; ++presetIndex) {
+            const preset = layoutCollectionModel.get(presetIndex);
+            const count = preset.size.width * preset.size.height;
+            for (let index = 0; index < count; ++index) {
+                const item = preset.get(index);
+                const urls = [
+                    {
+                        value: item.url,
+                        set: function(value) { item.url = value; }
+                    }
+                ];
+                const found = [];
+                for (let i = 0; i < urls.length; ++i) {
+                    const info = item.splitCredentials(urls[i].value);
+                    if (info.found) {
+                        found.push({ info: info, set: urls[i].set });
+                    }
+                }
+                if (found.length === 0) {
+                    continue;
+                }
+
+                const first = found[0].info;
+                let different = false;
+                for (let i = 1; i < found.length; ++i) {
+                    if (found[i].info.username !== first.username
+                            || found[i].info.password !== first.password) {
+                        different = true;
+                        break;
+                    }
+                }
+                if (different) {
+                    ++skipped;
+                    continue;
+                }
+
+                item.username = first.username;
+                item.password = first.password;
+                for (let i = 0; i < found.length; ++i) {
+                    found[i].set(found[i].info.url);
+                }
+                ++extracted;
+            }
+        }
+
+        return { extracted: extracted, skipped: skipped };
     }
 
     function loadSettings() {

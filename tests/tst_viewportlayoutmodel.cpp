@@ -8,6 +8,7 @@
 #include <QTest>
 #include <QQmlEngine>
 #include <QQmlComponent>
+#include <QUrl>
 
 class TestViewportLayoutModel : public QObject
 {
@@ -18,6 +19,9 @@ private slots:
     void sizeAndAspectRatioReportChanged();
     void resizeUsesTableNotifications();
     void keepRestoresViewportData();
+    void credentialsRoundTrip();
+    void splitsCredentialsFromUrl();
+    void composesConnectionUrl();
     void discardClearsCroppedCells();
     void discardDropsPreviouslyRetainedCells();
     void resizeTakesPolicyFromQml();
@@ -123,6 +127,78 @@ void TestViewportLayoutModel::keepRestoresViewportData()
     QCOMPARE(restored->volume(), 0.5);
     QCOMPARE(restored->avFormatOptions(), options);
     QVERIFY(model.get(model.index(3, 4))->url().isEmpty());
+}
+
+void TestViewportLayoutModel::credentialsRoundTrip()
+{
+    ViewportLayoutModel model;
+    QVERIFY(model.resize({1, 1}));
+    auto *item = model.get(0);
+    QVERIFY(item);
+    QCOMPARE(item->username(), QString());
+    QCOMPARE(item->password(), QString());
+
+    item->setUsername(QStringLiteral("viewer"));
+    item->setPassword(QStringLiteral("p@ss:word"));
+
+    const QVariantMap saved = model.toJSValue();
+    const QVariantMap savedItem = saved.value(QStringLiteral("items")).toList().first().toMap();
+    QCOMPARE(savedItem.value(QStringLiteral("username")).toString(), QStringLiteral("viewer"));
+    QCOMPARE(savedItem.value(QStringLiteral("password")).toString(), QStringLiteral("p@ss:word"));
+
+    ViewportLayoutModel restored;
+    restored.fromJSValue(saved);
+    QCOMPARE(restored.get(0)->username(), QStringLiteral("viewer"));
+    QCOMPARE(restored.get(0)->password(), QStringLiteral("p@ss:word"));
+
+    restored.get(0)->clear();
+    QCOMPARE(restored.get(0)->username(), QString());
+    QCOMPARE(restored.get(0)->password(), QString());
+}
+
+void TestViewportLayoutModel::splitsCredentialsFromUrl()
+{
+    ViewportLayoutModel model;
+    QVERIFY(model.resize({1, 1}));
+    auto *item = model.get(0);
+
+    const QVariantMap info = item->splitCredentials(
+        QStringLiteral("rtsp://viewer:p%40ss%3Aword@camera.local:554/live?profile=1"));
+    QCOMPARE(info.value(QStringLiteral("found")).toBool(), true);
+    QCOMPARE(info.value(QStringLiteral("username")).toString(), QStringLiteral("viewer"));
+    QCOMPARE(info.value(QStringLiteral("password")).toString(), QStringLiteral("p@ss:word"));
+    QCOMPARE(info.value(QStringLiteral("url")).toString(),
+             QStringLiteral("rtsp://camera.local:554/live?profile=1"));
+
+    const QVariantMap plain = item->splitCredentials(QStringLiteral("rtsp://camera.local/live"));
+    QCOMPARE(plain.value(QStringLiteral("found")).toBool(), false);
+    QCOMPARE(plain.value(QStringLiteral("url")).toString(), QStringLiteral("rtsp://camera.local/live"));
+
+    const QVariantMap localFile = item->splitCredentials(QStringLiteral("/tmp/live.ts"));
+    QCOMPARE(localFile.value(QStringLiteral("found")).toBool(), false);
+}
+
+void TestViewportLayoutModel::composesConnectionUrl()
+{
+    ViewportLayoutModel model;
+    QVERIFY(model.resize({1, 1}));
+    auto *item = model.get(0);
+    item->setUsername(QStringLiteral("viewer"));
+    item->setPassword(QStringLiteral("p@ss:word"));
+
+    const QUrl composed(item->connectionUrl(QStringLiteral("rtsp://camera.local:554/live?x=1")));
+    QCOMPARE(composed.userName(), QStringLiteral("viewer"));
+    QCOMPARE(composed.password(), QStringLiteral("p@ss:word"));
+    QCOMPARE(composed.host(), QStringLiteral("camera.local"));
+    QCOMPARE(composed.port(), 554);
+    QCOMPARE(composed.query(), QStringLiteral("x=1"));
+
+    const QString embedded = QStringLiteral("rtsp://other:secret@camera.local/live");
+    QCOMPARE(item->connectionUrl(embedded), embedded);
+
+    item->setUsername(QString());
+    QCOMPARE(item->connectionUrl(QStringLiteral("rtsp://camera.local/live")),
+             QStringLiteral("rtsp://camera.local/live"));
 }
 
 void TestViewportLayoutModel::discardClearsCroppedCells()

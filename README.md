@@ -50,6 +50,26 @@ The interface is available in English and Russian.
    For a wall display, enable the preset carousel in **Settings → Presets** and set the time
    between layouts.
 
+### Camera credentials
+
+A viewport can store one login/password pair for its camera. The login is visible in the sidebar
+and the password field is masked. The pair is applied only to URLs that do not already contain
+their own `user:password@` credentials, so existing URLs keep working unchanged and different
+cameras can still use credentials inside their URLs.
+
+**Extract login and password** moves credentials from the URL into the fields. It is explicit: the
+application never rewrites a URL automatically. The button handles all URL fields of the viewport,
+including the full-quality URL when it is configured; if the URLs contain different credentials,
+the button leaves them untouched and asks you to keep the credentials in the URLs or make them
+the same.
+
+**Settings → Viewport → Extract all camera logins and passwords** repeats the same operation for
+every viewport in every preset. Viewports whose URL fields contain different credential pairs are
+skipped, so this global action cannot silently mix two cameras.
+
+Passwords are stored in the configuration file in plain text; the masked field only prevents
+casual viewing in the interface.
+
 ## Keyboard and mouse
 
 | Input | Action |

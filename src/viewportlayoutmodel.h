@@ -14,6 +14,8 @@ class ViewportLayoutItem : public QObject
     Q_OBJECT
 
     QMLAV_PROPERTY(QString, url, setUrl, urlChanged);
+    QMLAV_PROPERTY(QString, username, setUsername, usernameChanged);
+    QMLAV_PROPERTY(QString, password, setPassword, passwordChanged);
     QMLAV_PROPERTY(int, columnSpan, setColumnSpan, columnSpanChanged) = 1;
     QMLAV_PROPERTY(int, rowSpan, setRowSpan, rowSpanChanged) = 1;
     QMLAV_PROPERTY_DECL(double, volume, setVolume, volumeChanged) = 0.0;
@@ -26,6 +28,8 @@ public:
     explicit ViewportLayoutItem(QObject *parent = nullptr);
 
     Q_INVOKABLE void clear();
+    Q_INVOKABLE QVariantMap splitCredentials(const QString &url) const;
+    Q_INVOKABLE QString connectionUrl(const QString &url) const;
 
 signals:
     void geometryChanged();

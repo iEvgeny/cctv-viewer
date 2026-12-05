@@ -157,31 +157,67 @@
     </message>
     <message>
         <location filename="../src/SettingsDialog.qml" line="82"/>
+        <source>Extract all camera logins and passwords</source>
+        <translation>Вынести логины и пароли всех камер</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="86"/>
+        <source>Move credentials from all camera URLs into the per-camera fields</source>
+        <translation>Перенести учётные данные из всех URL камер в поля каждой камеры</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="92"/>
         <source>Default FFmpeg options</source>
         <translation>Опции FFmpeg по умолчанию</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="96"/>
+        <location filename="../src/SettingsDialog.qml" line="106"/>
         <source>Viewport layout</source>
         <translation>Макет вьюпортов</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="116"/>
+        <location filename="../src/SettingsDialog.qml" line="126"/>
         <source>Presets</source>
         <translation>Пресеты</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="129"/>
+        <location filename="../src/SettingsDialog.qml" line="139"/>
         <source>Run presets carousel with interval (sec.):</source>
         <translation>Запустить карусель пресетов с интервалом (сек.):</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="106"/>
+        <location filename="../src/SettingsDialog.qml" line="176"/>
+        <location filename="../src/SettingsDialog.qml" line="198"/>
+        <source>Camera credentials</source>
+        <translation>Учётные данные камеры</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="178"/>
+        <source>Extract login and password from all camera URLs?</source>
+        <translation>Вынести логин и пароль из всех URL камер?</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="179"/>
+        <source>All presets will be modified. Viewports with different credentials in their URLs are skipped.</source>
+        <translation>Все пресеты будут изменены. Вьюпорты с разными учётными данными в URL пропускаются.</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="185"/>
+        <source>No login or password found in camera URLs.</source>
+        <translation>В URL камер не найдены логины или пароли.</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="187"/>
+        <source>Extracted from %1 viewport(s); skipped %2.</source>
+        <translation>Вынесено из %1 вьюпортов; пропущено %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="116"/>
         <source>Keep viewports outside the layout when it shrinks</source>
         <translation>Сохранять вьюпорты за пределами макета при его уменьшении</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="110"/>
+        <location filename="../src/SettingsDialog.qml" line="120"/>
         <source>Hidden viewports are restored when the layout is expanded again.
 They are kept until the application is closed.</source>
         <translation>Скрытые вьюпорты восстанавливаются при повторном расширении макета.
@@ -247,17 +283,57 @@ They are kept until the application is closed.</source>
         <translation> №%1</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="471"/>
+        <location filename="../src/SideBar.qml" line="492"/>
+        <source>No login or password found in the URL.</source>
+        <translation>В URL не найден логин или пароль.</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="501"/>
+        <source>The URLs contain different login/password pairs. Keep them in the URLs or make them the same.</source>
+        <translation>В URL разные логины/пароли. Оставьте их в адресах или приведите к одному виду.</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="519"/>
+        <source>Camera credentials</source>
+        <translation>Учётные данные камеры</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="528"/>
         <source>Url</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="495"/>
+        <location filename="../src/SideBar.qml" line="537"/>
+        <source>Camera login and password</source>
+        <translation>Логин и пароль камеры</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="546"/>
+        <source>Login</source>
+        <translation>Логин</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="558"/>
+        <source>Password</source>
+        <translation>Пароль</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="569"/>
+        <source>Extract login and password</source>
+        <translation>Вынести логин и пароль</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="573"/>
+        <source>Move the login and password from the URL into the fields above</source>
+        <translation>Перенести логин и пароль из URL в поля выше</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="603"/>
         <source>FFmpeg options</source>
         <translation>Опции FFmpeg</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="581"/>
+        <location filename="../src/SideBar.qml" line="689"/>
         <source>Press and hold to enter delete mode</source>
         <translation>Нажмите и удерживайте,
 чтобы войти в режим удаления</translation>
@@ -273,48 +349,48 @@ They are kept until the application is closed.</source>
         <translation>Скопировано в буфер обмена</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="480"/>
+        <location filename="../src/SideBar.qml" line="588"/>
         <source>Mute</source>
         <translation>Отключение звука</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="533"/>
+        <location filename="../src/SideBar.qml" line="641"/>
         <source>Presets</source>
         <translation>Пресеты</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="581"/>
+        <location filename="../src/SideBar.qml" line="689"/>
         <source>Press and hold to exit delete mode</source>
         <translation>Нажмите и удерживайте,
 чтобы выйти из режима удаления</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="600"/>
+        <location filename="../src/SideBar.qml" line="708"/>
         <source>Are you sure?</source>
         <translation>Вы уверены?</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="602"/>
+        <location filename="../src/SideBar.qml" line="710"/>
         <source>Are you sure you want to delete preset #%1?</source>
         <translation>Вы уверены, что хотите удалить пресет №%1?</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="603"/>
+        <location filename="../src/SideBar.qml" line="711"/>
         <source>It&apos;s an irreversible procedure. Be careful!</source>
         <translation>Это необратимая процедура. Будьте внимательны!</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="613"/>
+        <location filename="../src/SideBar.qml" line="721"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="626"/>
+        <location filename="../src/SideBar.qml" line="734"/>
         <source>Expand</source>
         <translation>Развернуть</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="626"/>
+        <location filename="../src/SideBar.qml" line="734"/>
         <source>Collapse</source>
         <translation>Свернуть</translation>
     </message>
