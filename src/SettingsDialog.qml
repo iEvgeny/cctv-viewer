@@ -2,6 +2,7 @@ import QtQuick 2.12
 import QtQuick.Layouts 1.12
 import QtQuick.Controls 2.12
 import QtQuick.Dialogs 1.3
+import Qt.labs.platform 1.1 as Platform
 import CCTV_Viewer.Utils 1.0
 
 Dialog {
@@ -178,13 +179,12 @@ Dialog {
         }
     }
 
-    FileDialog {
+    Platform.FileDialog {
         id: exportSettingsDialog
 
         title: qsTr("Export settings")
-        selectExisting: false
+        fileMode: Platform.FileDialog.SaveFile
         defaultSuffix: "json"
-        folder: shortcuts.home
         nameFilters: [
             qsTr("CCTV Viewer settings (*.json)"),
             qsTr("All files (*)")
@@ -192,7 +192,7 @@ Dialog {
 
         onAccepted: {
             saveSettings();
-            if (!Context.config.exportSettings(fileUrl)) {
+            if (!Context.config.exportSettings(file)) {
                 settingsErrorDialog.text = Context.config.lastError();
                 settingsErrorDialog.open();
             }
@@ -209,12 +209,11 @@ Dialog {
         onAccepted: exportSettingsDialog.open()
     }
 
-    FileDialog {
+    Platform.FileDialog {
         id: importFileDialog
 
         title: qsTr("Import settings")
-        selectExisting: true
-        folder: shortcuts.home
+        fileMode: Platform.FileDialog.OpenFile
         nameFilters: [
             qsTr("CCTV Viewer settings (*.json)"),
             qsTr("All files (*)")
@@ -231,7 +230,7 @@ Dialog {
         informativeText: qsTr("The current configuration will be backed up. The imported settings are applied after the application restarts.")
 
         onAccepted: {
-            if (!Context.config.queueImportSettings(importFileDialog.fileUrl)) {
+            if (!Context.config.queueImportSettings(importFileDialog.file)) {
                 settingsErrorDialog.text = Context.config.lastError();
                 settingsErrorDialog.open();
                 return;

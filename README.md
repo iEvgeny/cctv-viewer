@@ -120,7 +120,7 @@ sudo apt install build-essential cmake pkg-config git libgtest-dev \
     libva-dev libglx-dev libegl-dev libgles-dev libdrm-dev \
     qml-module-qtquick-controls qml-module-qtquick-controls2 qml-module-qtquick-layouts \
     qml-module-qtquick-window2 qml-module-qtquick-dialogs qml-module-qtqml-models2 \
-    qml-module-qtgraphicaleffects qml-module-qt-labs-settings qml-module-qtmultimedia \
+    qml-module-qtgraphicaleffects qml-module-qt-labs-settings qml-module-qt-labs-platform qml-module-qtmultimedia \
     libqt5multimedia5-plugins qtwayland5
 ```
 

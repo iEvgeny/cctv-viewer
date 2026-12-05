@@ -110,6 +110,9 @@ add_compile_definitions(QT_DISABLE_DEPRECATED_BEFORE=0x050F00)
 #endif()
 
 set(QT_LINK_DEPENDENCIES Core Quick Multimedia)
+if (NOT ANDROID)
+    list(APPEND QT_LINK_DEPENDENCIES Widgets)
+endif()
 
 if (ANDROID)
     list(APPEND QT_LINK_DEPENDENCIES Svg)
