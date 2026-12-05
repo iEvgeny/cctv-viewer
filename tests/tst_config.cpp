@@ -15,7 +15,9 @@ class TestConfigTransfer : public QObject
 
 private slots:
     void exportContainsAllSettings();
+    void exportSkipsNullValues();
     void importIsQueuedAndAppliedOnNextStart();
+    void importIgnoresNullValues();
     void rejectsInvalidFiles();
     void exportRejectsNonLocalUrl();
 };
@@ -76,6 +78,35 @@ void TestConfigTransfer::exportContainsAllSettings()
 #endif
 }
 
+void TestConfigTransfer::exportSkipsNullValues()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString path = configPath(dir);
+    QFile configFile(path);
+    QVERIFY(configFile.open(QIODevice::WriteOnly));
+    const QByteArray data = "[QQControlsFileDialog]\n"
+                            "favoriteFolders=@Invalid()\n"
+                            "\n"
+                            "[RootWindow]\n"
+                            "width=1234\n";
+    QCOMPARE(configFile.write(data), data.size());
+    configFile.close();
+
+    Config config(path);
+    QVERIFY2(config.exportSettings(exportPath(dir)), qPrintable(config.lastError()));
+
+    QFile file(exportPath(dir).toLocalFile());
+    QVERIFY(file.open(QIODevice::ReadOnly));
+    const QJsonObject settings = QJsonDocument::fromJson(file.readAll())
+                                     .object()
+                                     .value(QStringLiteral("settings"))
+                                     .toObject();
+    QVERIFY(!settings.contains(QStringLiteral("QQControlsFileDialog/favoriteFolders")));
+    QCOMPARE(settings.value(QStringLiteral("RootWindow/width")).toString(),
+             QStringLiteral("1234"));
+}
+
 void TestConfigTransfer::importIsQueuedAndAppliedOnNextStart()
 {
     QTemporaryDir dir;
@@ -105,6 +136,33 @@ void TestConfigTransfer::importIsQueuedAndAppliedOnNextStart()
     }
     QVERIFY(!QDir(dir.path()).entryList(QStringList{QStringLiteral("settings.conf.bak-*")},
                                        QDir::Files).isEmpty());
+}
+
+void TestConfigTransfer::importIgnoresNullValues()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString path = configPath(dir);
+    writeSetting(path, QStringLiteral("General/singleApplication"), false);
+    Config config(path);
+
+    const QString importPath = dir.filePath(QStringLiteral("legacy.json"));
+    QFile importFile(importPath);
+    QVERIFY(importFile.open(QIODevice::WriteOnly));
+    const QByteArray data =
+        R"({"format":"cctv-viewer-settings","version":1,"settings":{"General/singleApplication":"false","QQControlsFileDialog/favoriteFolders":null,"RootWindow/width":"777"}})";
+    QCOMPARE(importFile.write(data), data.size());
+    importFile.close();
+
+    QVERIFY2(config.queueImportSettings(QUrl::fromLocalFile(importPath)),
+             qPrintable(config.lastError()));
+    QVERIFY(QFile::exists(path + QStringLiteral(".import")));
+
+    Config restored(path);
+    QVERIFY(!QFile::exists(path + QStringLiteral(".import")));
+    QSettings settings(path, QSettings::IniFormat);
+    QCOMPARE(settings.value(QStringLiteral("RootWindow/width")).toInt(), 777);
+    QVERIFY(!settings.contains(QStringLiteral("QQControlsFileDialog/favoriteFolders")));
 }
 
 void TestConfigTransfer::rejectsInvalidFiles()

@@ -66,7 +66,7 @@ bool Config::exportSettings(const QUrl &url)
     QJsonObject values;
     for (const QString &key : keys) {
         const QJsonValue value = QJsonValue::fromVariant(settings.value(key));
-        if (!value.isUndefined()) {
+        if (!value.isNull() && !value.isUndefined()) {
             values.insert(key, value);
         }
     }
@@ -163,9 +163,13 @@ bool Config::readImportFile(const QString &fileName, QJsonObject &settings, QStr
     }
 
     const QJsonObject object = values.toObject();
+    QJsonObject filtered;
     for (auto it = object.begin(); it != object.end(); ++it) {
         const QJsonValue value = it.value();
-        if (value.isNull() || value.isUndefined() || value.isObject()) {
+        if (value.isNull() || value.isUndefined()) {
+            continue;
+        }
+        if (value.isObject()) {
             setError(error, tr("The settings file contains an unsupported value."));
             return false;
         }
@@ -177,9 +181,14 @@ bool Config::readImportFile(const QString &fileName, QJsonObject &settings, QStr
                 }
             }
         }
+        filtered.insert(it.key(), value);
+    }
+    if (filtered.isEmpty()) {
+        setError(error, tr("The settings file does not contain any settings."));
+        return false;
     }
 
-    settings = object;
+    settings = filtered;
     error.clear();
     return true;
 }
