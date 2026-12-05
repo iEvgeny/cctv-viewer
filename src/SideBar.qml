@@ -466,14 +466,69 @@ FocusScope {
                                 enabled: rootSideBar.currentViewportIndex >= 0
                                 anchors.fill: parent
 
+                                property var editingItem: null
+                                property string editingField: ""
+                                property bool syncingFields: false
+
+                                function commitEditingItem() {
+                                    commitTimer.stop();
+                                    if (!editingItem) {
+                                        return;
+                                    }
+                                    if (editingField === "url") {
+                                        editingItem.url = urlField.text;
+                                    } else if (editingField === "options") {
+                                        commitOptions(editingItem, optionsField.text);
+                                    }
+                                    editingItem = null;
+                                    editingField = "";
+                                }
+
+                                function commitOptions(item, text) {
+                                    const options = Utils.parseOptions(text);
+                                    const defaults = layoutCollectionSettings.toJSValue("defaultAVFormatOptions");
+                                    const keys = Object.keys(options);
+                                    const usesDefaults = keys.length === Object.keys(defaults).length && keys.every(function (key) {
+                                        return defaults[key] !== undefined && String(defaults[key]) === String(options[key]);
+                                    });
+                                    item.avFormatOptions = usesDefaults ? {} : options;
+                                }
+
+                                Timer {
+                                    id: commitTimer
+
+                                    interval: 400
+                                    onTriggered: viewportLayout.commitEditingItem()
+                                }
+
+                                Component.onDestruction: {
+                                    commitTimer.stop();
+                                    commitEditingItem();
+                                }
+
                                 TextField {
+                                    id: urlField
+
                                     text: currentViewportItem ? currentViewportItem.url : ""
                                     placeholderText: qsTr("Url")
                                     selectByMouse: true
 
                                     Layout.fillWidth: true
 
-                                    onEditingFinished: if (currentViewportItem) currentViewportItem.url = text
+                                    onActiveFocusChanged: {
+                                        if (activeFocus) {
+                                            viewportLayout.editingItem = currentViewportItem;
+                                            viewportLayout.editingField = "url";
+                                        }
+                                    }
+                                    onTextChanged: {
+                                        if (activeFocus && !viewportLayout.syncingFields) {
+                                            viewportLayout.editingItem = currentViewportItem;
+                                            viewportLayout.editingField = "url";
+                                            commitTimer.restart();
+                                        }
+                                    }
+                                    onEditingFinished: viewportLayout.commitEditingItem()
                                 }
 
                                 Button {
@@ -498,23 +553,27 @@ FocusScope {
                                     }
 
                                     TextField {
+                                        id: optionsField
+
                                         text: currentViewportItem ? getOptionsString(currentViewportItem.avFormatOptions) : ""
                                         selectByMouse: true
 
                                         Layout.fillWidth: true
 
-                                        onEditingFinished: {
-                                            if (!currentViewportItem) {
-                                                return;
+                                        onActiveFocusChanged: {
+                                            if (activeFocus) {
+                                                viewportLayout.editingItem = currentViewportItem;
+                                                viewportLayout.editingField = "options";
                                             }
-                                            const options = Utils.parseOptions(text);
-                                            const defaults = layoutCollectionSettings.toJSValue("defaultAVFormatOptions");
-                                            const keys = Object.keys(options);
-                                            const usesDefaults = keys.length === Object.keys(defaults).length && keys.every(function (key) {
-                                                return defaults[key] !== undefined && String(defaults[key]) === String(options[key]);
-                                            });
-                                            currentViewportItem.avFormatOptions = usesDefaults ? {} : options;
                                         }
+                                        onTextChanged: {
+                                            if (activeFocus && !viewportLayout.syncingFields) {
+                                                viewportLayout.editingItem = currentViewportItem;
+                                                viewportLayout.editingField = "options";
+                                                commitTimer.restart();
+                                            }
+                                        }
+                                        onEditingFinished: viewportLayout.commitEditingItem()
 
                                         function getOptionsString(options) {
                                             const effective = Object.assign({}, options);
@@ -522,6 +581,20 @@ FocusScope {
                                             return Utils.stringifyOptions(effective);
                                         }
 
+                                    }
+                                }
+
+                                Connections {
+                                    target: rootSideBar
+
+                                    function onCurrentViewportItemChanged() {
+                                        viewportLayout.commitEditingItem();
+                                        viewportLayout.syncingFields = true;
+                                        urlField.text = currentViewportItem ? currentViewportItem.url : "";
+                                        optionsField.text = currentViewportItem
+                                            ? optionsField.getOptionsString(currentViewportItem.avFormatOptions)
+                                            : "";
+                                        viewportLayout.syncingFields = false;
                                     }
                                 }
                             }
