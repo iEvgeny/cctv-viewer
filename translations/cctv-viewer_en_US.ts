@@ -2,6 +2,69 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en_US">
 <context>
+    <name>Config</name>
+    <message>
+        <source>The settings file must be a local file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>There are no settings to export.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot open the export file for writing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot write the export file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The settings file does not exist.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The settings file is too large.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot read the settings file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The settings file is not valid JSON.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unsupported settings file format or version.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The settings file does not contain any settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The settings file contains an unsupported value.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot save the pending settings import.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot back up the current settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot write the imported settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot replace the current settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Context</name>
     <message>
         <source>Path to the config file.</source>
@@ -150,6 +213,58 @@ They are kept until the application is closed.</source>
     </message>
     <message>
         <source>Hide cursor in full screen mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export settings...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Import settings...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CCTV Viewer settings (*.json)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The settings file will contain camera URLs and passwords in plain text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Store it securely and do not share it with untrusted people.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Import settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Replace all current settings and presets?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The current configuration will be backed up. The imported settings are applied after the application restarts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Settings imported</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart CCTV Viewer to apply the imported settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quit now?</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

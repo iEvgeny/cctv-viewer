@@ -2,6 +2,88 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ru_RU">
 <context>
+    <name>Config</name>
+    <message>
+        <location filename="../src/config.cpp" line="54"/>
+        <location filename="../src/config.cpp" line="102"/>
+        <source>The settings file must be a local file.</source>
+        <translation>Файл настроек должен быть локальным файлом.</translation>
+    </message>
+    <message>
+        <location filename="../src/config.cpp" line="62"/>
+        <source>There are no settings to export.</source>
+        <translation>Нет настроек для экспорта.</translation>
+    </message>
+    <message>
+        <location filename="../src/config.cpp" line="81"/>
+        <source>Cannot open the export file for writing.</source>
+        <translation>Не удалось открыть файл экспорта для записи.</translation>
+    </message>
+    <message>
+        <location filename="../src/config.cpp" line="87"/>
+        <source>Cannot write the export file.</source>
+        <translation>Не удалось записать файл экспорта.</translation>
+    </message>
+    <message>
+        <location filename="../src/config.cpp" line="133"/>
+        <source>The settings file does not exist.</source>
+        <translation>Файл настроек не существует.</translation>
+    </message>
+    <message>
+        <location filename="../src/config.cpp" line="137"/>
+        <source>The settings file is too large.</source>
+        <translation>Файл настроек слишком большой.</translation>
+    </message>
+    <message>
+        <location filename="../src/config.cpp" line="141"/>
+        <source>Cannot read the settings file.</source>
+        <translation>Не удалось прочитать файл настроек.</translation>
+    </message>
+    <message>
+        <location filename="../src/config.cpp" line="148"/>
+        <source>The settings file is not valid JSON.</source>
+        <translation>Файл настроек не является корректным JSON.</translation>
+    </message>
+    <message>
+        <location filename="../src/config.cpp" line="155"/>
+        <source>Unsupported settings file format or version.</source>
+        <translation>Неподдерживаемый формат или версия файла настроек.</translation>
+    </message>
+    <message>
+        <location filename="../src/config.cpp" line="161"/>
+        <source>The settings file does not contain any settings.</source>
+        <translation>Файл настроек не содержит настроек.</translation>
+    </message>
+    <message>
+        <location filename="../src/config.cpp" line="169"/>
+        <location filename="../src/config.cpp" line="175"/>
+        <source>The settings file contains an unsupported value.</source>
+        <translation>Файл настроек содержит неподдерживаемое значение.</translation>
+    </message>
+    <message>
+        <location filename="../src/config.cpp" line="196"/>
+        <location filename="../src/config.cpp" line="202"/>
+        <source>Cannot save the pending settings import.</source>
+        <translation>Не удалось сохранить отложенный импорт настроек.</translation>
+    </message>
+    <message>
+        <location filename="../src/config.cpp" line="250"/>
+        <source>Cannot back up the current settings.</source>
+        <translation>Не удалось создать резервную копию текущих настроек.</translation>
+    </message>
+    <message>
+        <location filename="../src/config.cpp" line="275"/>
+        <source>Cannot write the imported settings.</source>
+        <translation>Не удалось записать импортированные настройки.</translation>
+    </message>
+    <message>
+        <location filename="../src/config.cpp" line="286"/>
+        <location filename="../src/config.cpp" line="294"/>
+        <source>Cannot replace the current settings.</source>
+        <translation>Не удалось заменить текущие настройки.</translation>
+    </message>
+</context>
+<context>
     <name>Context</name>
     <message>
         <location filename="../src/context.cpp" line="11"/>
@@ -112,6 +194,7 @@
     <name>SettingsDialog</name>
     <message>
         <location filename="../src/SettingsDialog.qml" line="8"/>
+        <location filename="../src/SettingsDialog.qml" line="261"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
@@ -131,57 +214,126 @@
         <translation>Автоматически сворачивать боковую панель</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="46"/>
+        <location filename="../src/SettingsDialog.qml" line="47"/>
+        <source>Export settings...</source>
+        <translation>Экспорт настроек...</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="54"/>
+        <source>Import settings...</source>
+        <translation>Импорт настроек...</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="64"/>
         <source>View</source>
         <translation>Вид</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="56"/>
+        <location filename="../src/SettingsDialog.qml" line="74"/>
         <source>Show preset indicator</source>
         <translation>Показать индикатор текущего пресета</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="62"/>
+        <location filename="../src/SettingsDialog.qml" line="80"/>
         <source>Hide cursor in full screen mode</source>
         <translation>Скрывать курсор в полноэкранном режиме</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="68"/>
+        <location filename="../src/SettingsDialog.qml" line="86"/>
         <source>Viewport</source>
         <translation>Вьюпорт</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="78"/>
+        <location filename="../src/SettingsDialog.qml" line="96"/>
         <source>Unmute when the viewport is in full screen mode</source>
         <translation>Включить звук, когда вьюпорт находится в полноэкранном режиме</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="82"/>
+        <location filename="../src/SettingsDialog.qml" line="100"/>
         <source>Default FFmpeg options</source>
         <translation>Опции FFmpeg по умолчанию</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="96"/>
+        <location filename="../src/SettingsDialog.qml" line="114"/>
         <source>Viewport layout</source>
         <translation>Макет вьюпортов</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="116"/>
+        <location filename="../src/SettingsDialog.qml" line="134"/>
         <source>Presets</source>
         <translation>Пресеты</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="129"/>
+        <location filename="../src/SettingsDialog.qml" line="147"/>
         <source>Run presets carousel with interval (sec.):</source>
         <translation>Запустить карусель пресетов с интервалом (сек.):</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="106"/>
+        <location filename="../src/SettingsDialog.qml" line="184"/>
+        <location filename="../src/SettingsDialog.qml" line="205"/>
+        <source>Export settings</source>
+        <translation>Экспорт настроек</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="189"/>
+        <location filename="../src/SettingsDialog.qml" line="221"/>
+        <source>CCTV Viewer settings (*.json)</source>
+        <translation>Настройки CCTV Viewer (*.json)</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="190"/>
+        <location filename="../src/SettingsDialog.qml" line="222"/>
+        <source>All files (*)</source>
+        <translation>Все файлы (*)</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="207"/>
+        <source>The settings file will contain camera URLs and passwords in plain text.</source>
+        <translation>Файл настроек будет содержать URL и пароли камер в открытом виде.</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="208"/>
+        <source>Store it securely and do not share it with untrusted people.</source>
+        <translation>Храните его в безопасном месте и не передавайте недоверенным лицам.</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="217"/>
+        <location filename="../src/SettingsDialog.qml" line="231"/>
+        <source>Import settings</source>
+        <translation>Импорт настроек</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="233"/>
+        <source>Replace all current settings and presets?</source>
+        <translation>Заменить все текущие настройки и пресеты?</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="234"/>
+        <source>The current configuration will be backed up. The imported settings are applied after the application restarts.</source>
+        <translation>Текущая конфигурация будет сохранена в резервной копии. Импортированные настройки применятся после перезапуска приложения.</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="250"/>
+        <source>Settings imported</source>
+        <translation>Настройки импортированы</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="251"/>
+        <source>Restart CCTV Viewer to apply the imported settings.</source>
+        <translation>Перезапустите CCTV Viewer, чтобы применить импортированные настройки.</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="252"/>
+        <source>Quit now?</source>
+        <translation>Выйти сейчас?</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsDialog.qml" line="124"/>
         <source>Keep viewports outside the layout when it shrinks</source>
         <translation>Сохранять вьюпорты за пределами макета при его уменьшении</translation>
     </message>
     <message>
-        <location filename="../src/SettingsDialog.qml" line="110"/>
+        <location filename="../src/SettingsDialog.qml" line="128"/>
         <source>Hidden viewports are restored when the layout is expanded again.
 They are kept until the application is closed.</source>
         <translation>Скрытые вьюпорты восстанавливаются при повторном расширении макета.

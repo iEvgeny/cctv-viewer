@@ -77,6 +77,16 @@ On Linux, the default settings file is `~/.config/CCTV Viewer/CCTV Viewer.conf`,
 `$XDG_CONFIG_HOME` if set. The snap uses its own configuration directory:
 `~/snap/cctv-viewer/current/.config/CCTV Viewer/CCTV Viewer.conf`.
 
+### Backup and restore
+
+Use **Settings → General → Export settings...** to save all application settings and presets to
+a JSON file. The file contains camera URLs and passwords in plain text; store it securely. On
+Linux the exported file is readable by its owner only.
+
+**Import settings...** replaces all current settings and presets. The application asks for
+confirmation, backs up the current configuration automatically, and applies the imported file
+after a restart.
+
 ## Command-line options
 
 | Option | Description |

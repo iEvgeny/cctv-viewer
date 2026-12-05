@@ -39,6 +39,24 @@ Dialog {
 
                     text: qsTr("Automatically collapse sidebar") 
                 }
+
+                RowLayout {
+                    Layout.fillWidth: true
+
+                    Button {
+                        text: qsTr("Export settings...")
+                        Layout.fillWidth: true
+
+                        onClicked: exportWarningDialog.open()
+                    }
+
+                    Button {
+                        text: qsTr("Import settings...")
+                        Layout.fillWidth: true
+
+                        onClicked: importFileDialog.open()
+                    }
+                }
             }
         }
 
@@ -158,6 +176,91 @@ Dialog {
                 }
             }
         }
+    }
+
+    FileDialog {
+        id: exportSettingsDialog
+
+        title: qsTr("Export settings")
+        selectExisting: false
+        defaultSuffix: "json"
+        folder: shortcuts.home
+        nameFilters: [
+            qsTr("CCTV Viewer settings (*.json)"),
+            qsTr("All files (*)")
+        ]
+
+        onAccepted: {
+            saveSettings();
+            if (!Context.config.exportSettings(fileUrl)) {
+                settingsErrorDialog.text = Context.config.lastError();
+                settingsErrorDialog.open();
+            }
+        }
+    }
+
+    MessageDialog {
+        id: exportWarningDialog
+
+        title: qsTr("Export settings")
+        icon: StandardIcon.Warning
+        text: qsTr("The settings file will contain camera URLs and passwords in plain text.")
+        informativeText: qsTr("Store it securely and do not share it with untrusted people.")
+        standardButtons: MessageDialog.Ok | MessageDialog.Cancel
+
+        onAccepted: exportSettingsDialog.open()
+    }
+
+    FileDialog {
+        id: importFileDialog
+
+        title: qsTr("Import settings")
+        selectExisting: true
+        folder: shortcuts.home
+        nameFilters: [
+            qsTr("CCTV Viewer settings (*.json)"),
+            qsTr("All files (*)")
+        ]
+
+        onAccepted: importConfirmationDialog.open()
+    }
+
+    MessageDialog {
+        id: importConfirmationDialog
+
+        title: qsTr("Import settings")
+        icon: StandardIcon.Warning
+        text: qsTr("Replace all current settings and presets?")
+        informativeText: qsTr("The current configuration will be backed up. The imported settings are applied after the application restarts.")
+        standardButtons: MessageDialog.Ok | MessageDialog.Cancel
+
+        onAccepted: {
+            if (!Context.config.queueImportSettings(importFileDialog.fileUrl)) {
+                settingsErrorDialog.text = Context.config.lastError();
+                settingsErrorDialog.open();
+                return;
+            }
+            restartDialog.open();
+        }
+    }
+
+    MessageDialog {
+        id: restartDialog
+
+        title: qsTr("Settings imported")
+        text: qsTr("Restart CCTV Viewer to apply the imported settings.")
+        informativeText: qsTr("Quit now?")
+        standardButtons: MessageDialog.Ok | MessageDialog.Cancel
+
+        onAccepted: Qt.quit()
+    }
+
+    MessageDialog {
+        id: settingsErrorDialog
+
+        title: qsTr("Settings")
+        icon: StandardIcon.Critical
+        standardButtons: MessageDialog.Ok
     }
 
     function loadSettings() {

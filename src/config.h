@@ -1,7 +1,9 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
+#include <QJsonObject>
 #include <QObject>
+#include <QUrl>
 
 #include "qmlavpropertyhelpers.h"
 
@@ -30,8 +32,21 @@ public:
     explicit Config(QObject *parent = nullptr);
     explicit Config(const QString &fileName, QObject *parent = nullptr);
 
+    Q_INVOKABLE bool exportSettings(const QUrl &url);
+    Q_INVOKABLE bool queueImportSettings(const QUrl &url);
+    Q_INVOKABLE QString lastError() const;
+
 protected slots:
     void reconfigureLoggingFilterRules();
+
+private:
+    void applyPendingImport();
+    QString pendingImportFileName() const;
+    static bool readImportFile(const QString &fileName, QJsonObject &settings, QString &error);
+    static bool writePendingImport(const QString &fileName, const QJsonObject &settings, QString &error);
+    static bool applyImportedSettings(const QString &fileName, const QJsonObject &settings, QString &error);
+
+    QString m_lastError;
 };
 
 #endif // CONFIG_H
