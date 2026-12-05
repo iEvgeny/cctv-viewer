@@ -16,6 +16,7 @@ class ViewportLayoutItem : public QObject
     QMLAV_PROPERTY(QString, url, setUrl, urlChanged);
     QMLAV_PROPERTY(QString, altUrl, setAltUrl, altUrlChanged);
     QMLAV_PROPERTY(bool, useAltUrl, setUseAltUrl, useAltUrlChanged) = true;
+    QMLAV_PROPERTY(bool, alwaysUseAltUrl, setAlwaysUseAltUrl, alwaysUseAltUrlChanged) = false;
     QMLAV_PROPERTY(int, columnSpan, setColumnSpan, columnSpanChanged) = 1;
     QMLAV_PROPERTY(int, rowSpan, setRowSpan, rowSpanChanged) = 1;
     QMLAV_PROPERTY_DECL(double, volume, setVolume, volumeChanged) = 0.0;

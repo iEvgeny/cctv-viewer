@@ -257,12 +257,12 @@ They are kept until the application is closed.</source>
         <translation> №%1</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="542"/>
+        <location filename="../src/SideBar.qml" line="554"/>
         <source>FFmpeg options</source>
         <translation>Опции FFmpeg</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="628"/>
+        <location filename="../src/SideBar.qml" line="640"/>
         <source>Press and hold to enter delete mode</source>
         <translation>Нажмите и удерживайте,
 чтобы войти в режим удаления</translation>
@@ -300,47 +300,57 @@ They are kept until the application is closed.</source>
     </message>
     <message>
         <location filename="../src/SideBar.qml" line="527"/>
+        <source>Always play the full-quality stream</source>
+        <translation>Всегда воспроизводить полный поток</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="533"/>
+        <source>Always play the full-quality stream, even in the layout</source>
+        <translation>Всегда воспроизводить полный поток, даже в макете</translation>
+    </message>
+    <message>
+        <location filename="../src/SideBar.qml" line="539"/>
         <source>Mute</source>
         <translation>Отключение звука</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="580"/>
+        <location filename="../src/SideBar.qml" line="592"/>
         <source>Presets</source>
         <translation>Пресеты</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="628"/>
+        <location filename="../src/SideBar.qml" line="640"/>
         <source>Press and hold to exit delete mode</source>
         <translation>Нажмите и удерживайте,
 чтобы выйти из режима удаления</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="647"/>
+        <location filename="../src/SideBar.qml" line="659"/>
         <source>Are you sure?</source>
         <translation>Вы уверены?</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="649"/>
+        <location filename="../src/SideBar.qml" line="661"/>
         <source>Are you sure you want to delete preset #%1?</source>
         <translation>Вы уверены, что хотите удалить пресет №%1?</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="650"/>
+        <location filename="../src/SideBar.qml" line="662"/>
         <source>It&apos;s an irreversible procedure. Be careful!</source>
         <translation>Это необратимая процедура. Будьте внимательны!</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="660"/>
+        <location filename="../src/SideBar.qml" line="672"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="673"/>
+        <location filename="../src/SideBar.qml" line="685"/>
         <source>Expand</source>
         <translation>Развернуть</translation>
     </message>
     <message>
-        <location filename="../src/SideBar.qml" line="673"/>
+        <location filename="../src/SideBar.qml" line="685"/>
         <source>Collapse</source>
         <translation>Свернуть</translation>
     </message>

@@ -275,6 +275,14 @@ They are kept until the application is closed.</source>
         <source>Use full quality URL when viewport is expanded</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Always play the full-quality stream</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Always play the full-quality stream, even in the layout</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SideBarItem</name>

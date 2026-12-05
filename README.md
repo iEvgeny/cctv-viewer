@@ -61,6 +61,8 @@ A viewport can store two URLs:
 
 The **Use full quality URL when viewport is expanded** checkbox disables the switch per viewport.
 A viewport that fills the whole layout uses the full quality URL without entering full screen.
+The **Always play the full-quality stream** checkbox keeps one camera on its full quality URL
+even in the layout; this is useful for a large merged viewport that holds a single camera.
 The global **Use low-quality stream in the layout** setting in **Settings → Viewport** makes the
 layout use the full quality URL when it is available; it is enabled by default.
 

@@ -60,8 +60,8 @@ T.ViewportLayout {
         readonly property bool wholeLayout: root.model
             ? model.columnSpan === root.model.size.width && model.rowSpan === root.model.size.height
             : false
-        readonly property bool fullQuality: model.useAltUrl && model.altUrl.length > 0
-            && (fullScreen || wholeLayout)
+        readonly property bool fullQuality: model.altUrl.length > 0
+            && (model.alwaysUseAltUrl || (model.useAltUrl && (fullScreen || wholeLayout)))
         readonly property url layoutUrl: (viewportSettings.useLowQualityStreamInLayout
             || model.altUrl.length === 0) ? model.url : model.altUrl
         readonly property bool backgroundStopped: viewportSettings.stopBackgroundStreams

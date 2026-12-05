@@ -96,7 +96,8 @@ The layout of video viewports. Four classes, tested by `tests/tst_viewportlayout
   the z of a delegate. `m_tiles` are row-major slots for the last synchronized size.
 - The delegate plays `url` in the layout when `useLowQualityStreamInLayout` is on, and uses
   `altUrl` when it is expanded or fills the whole layout. With the layout setting off, `altUrl`
-  is also used in the layout when it is set.
+  is also used in the layout when it is set. `alwaysUseAltUrl` keeps one viewport on `altUrl`
+  in the layout; it overrides `useAltUrl` for that viewport.
 - With `stopBackgroundStreams`, the other delegates stop their players while a viewport is
   expanded. The setting is off by default. `Player.playing` is separate from `visible` so a hidden
   delegate does not restart by itself.

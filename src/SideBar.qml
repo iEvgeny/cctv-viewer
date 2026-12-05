@@ -523,6 +523,18 @@ FocusScope {
                                     onToggled: if (currentViewportItem) currentViewportItem.useAltUrl = checked
                                 }
 
+                                CheckBox {
+                                    text: qsTr("Always play the full-quality stream")
+                                    checked: currentViewportItem ? currentViewportItem.alwaysUseAltUrl : false
+
+                                    Layout.fillWidth: true
+
+                                    ToolTip.visible: hovered
+                                    ToolTip.text: qsTr("Always play the full-quality stream, even in the layout")
+
+                                    onToggled: if (currentViewportItem) currentViewportItem.alwaysUseAltUrl = checked
+                                }
+
                                 Button {
                                     text: qsTr("Mute")
                                     enabled: currentViewport ? currentViewport.hasAudio : false
