@@ -154,6 +154,8 @@ endif()
 set(PROJ_FILES
     src/main.cpp
     src/clipboard.h
+    src/credentialredaction.h
+    src/credentialredactor.cpp src/credentialredactor.h
     src/singleapplication.h
     src/config.cpp src/config.h
     src/context.cpp src/context.h
@@ -193,7 +195,7 @@ target_compile_definitions(cctv-viewer
 foreach (ITEM ${QT_LINK_DEPENDENCIES})
     target_link_libraries(cctv-viewer PRIVATE Qt${QT_VERSION_MAJOR}::${ITEM})
 endforeach()
-target_link_libraries(cctv-viewer PRIVATE ${QMLAV_LINK_DEPENDENCIES})
+target_link_libraries(cctv-viewer PRIVATE ${QMLAV_LINK_DEPENDENCIES} ${LIBAV_LIBRARIES})
 
 set_directory_properties(PROPERTIES CLEAN_NO_CUSTOM true)
 set_source_files_properties(${TS_FILES} PROPERTIES OUTPUT_LOCATION "${CMAKE_SOURCE_DIR}/translations")

@@ -6,6 +6,7 @@
 #include "qmlavplayer.h"
 
 #include "clipboard.h"
+#include "credentialredactor.h"
 #include "eventfilter.h"
 #include "singleapplication.h"
 #include "context.h"
@@ -59,6 +60,8 @@ int main(int argc, char *argv[])
 #if defined(ORG_DOMAIN)
     QCoreApplication::setOrganizationDomain(QLatin1String(ORG_DOMAIN));
 #endif
+
+    CredentialRedactor::install();
 
     qInfo() << "CCTV Viewer version:" << APP_VERSION;
 
